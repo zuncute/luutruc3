@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Tài Liệu Mở — Lưu trữ & Chia sẻ trên GitHub Pages</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17" onerror="window.__twFailed=true"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <style>
+    .hidden { display: none !important; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.55);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.16s ease-out;
+    }
+    .modal-panel {
+      animation: slideUp 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .markdown-body h1 { font-size: 1.4rem; font-weight: 700; margin: 0.75rem 0 0.5rem; }
+    .markdown-body h2 { font-size: 1.15rem; font-weight: 600; margin: 0.75rem 0 0.4rem; }
+    .markdown-body h3 { font-size: 1rem; font-weight: 600; margin: 0.6rem 0 0.3rem; }
+    .markdown-body p { margin: 0.45rem 0; line-height: 1.65; }
+    .markdown-body ul { list-style: disc; padding-left: 1.35rem; margin: 0.45rem 0; }
+    .markdown-body ol { list-style: decimal; padding-left: 1.35rem; margin: 0.45rem 0; }
+    .markdown-body li { margin: 0.25rem 0; }
+    .markdown-body code {
+      background: rgba(148, 163, 184, 0.2);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.875em;
+    }
+    .markdown-body pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.85rem 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      margin: 0.6rem 0;
+    }
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    .markdown-body blockquote {
+      border-left: 3px solid #6366f1;
+      padding-left: 0.85rem;
+      color: #64748b;
+      margin: 0.6rem 0;
+    }
+    .dark .markdown-body blockquote {
+      color: #94a3b8;
+    }
+  </style>
+  <style id="fallbackCss" media="not all">
+    *, *::before, *::after { box-sizing: border-box; }
+    body { background: #f8fafc; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; }
+    html.dark body { background: #020617; color: #f1f5f9; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: 1px solid transparent; background: transparent; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    #loginGateScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; background: linear-gradient(135deg, #f1f5f9, #eef2ff); }
+    html.dark #loginGateScreen { background: #020617; }
+    #loginGateScreen > div { width: 100%; max-width: 28rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.75rem; box-shadow: 0 12px 32px rgba(15,23,42,0.08); display: flex; flex-direction: column; gap: 1.1rem; }
+    html.dark #loginGateScreen > div { background: #0f172a; border-color: #1e293b; }
+    #appShell { min-height: 100vh; display: flex; flex-direction: column; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.95); border-bottom: 1px solid #e2e8f0; }
+    html.dark header { background: rgba(15,23,42,0.95); border-color: #1e293b; }
+    header > div:first-child { max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    main { flex: 1; max-width: 80rem; width: 100%; margin: 0 auto; padding: 1.5rem 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    footer { margin-top: auto; border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 1.25rem; font-size: 0.75rem; color: #64748b; }
+    html.dark footer { background: #0f172a; border-color: #1e293b; color: #94a3b8; }
+    footer > div { max-width: 80rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="url"], select, textarea {
+      width: 100%; padding: 0.55rem 0.85rem; font-size: 0.875rem; border-radius: 0.75rem;
+      background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; outline: none;
+    }
+    html.dark input[type="text"], html.dark input[type="email"], html.dark input[type="password"], html.dark input[type="url"], html.dark select, html.dark textarea {
+      background: #1e293b; border-color: #334155; color: #f1f5f9;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #4f46e5; }
+    .bg-indigo-600 { background: #4f46e5 !important; color: #fff !important; border-radius: 0.75rem; padding: 0.55rem 1rem; font-weight: 600; }
+    .bg-indigo-600:hover { background: #4338ca !important; }
+    .bg-rose-600 { background: #e11d48 !important; color: #fff !important; border-radius: 0.75rem; padding: 0.5rem 0.9rem; font-weight: 600; }
+    .bg-white { background: #fff; }
+    html.dark .bg-white { background: #0f172a; }
+    .border { border: 1px solid #e2e8f0; }
+    html.dark .border { border-color: #334155; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-col { flex-direction: column; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .w-full { width: 100%; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .text-slate-500, .text-slate-600 { color: #64748b; }
+    html.dark .text-slate-500, html.dark .text-slate-600 { color: #94a3b8; }
+    #docsContainer { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    #docsContainer article { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+    html.dark #docsContainer article { background: #0f172a; border-color: #1e293b; }
+    .grid-cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .grid-cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .modal-backdrop { background: rgba(2,6,23,0.6); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; width: 100%; max-width: 40rem; max-height: 90vh; overflow: auto; }
+    html.dark .modal-panel { background: #0f172a; border-color: #1e293b; }
+    #toastContainer { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 60; display: flex; flex-direction: column; gap: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .items-start { align-items: flex-start; }
+    .bg-slate-100 { background: #f1f5f9; }
+    html.dark .bg-slate-100 { background: #1e293b; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+    .text-indigo-600 { color: #4f46e5; }
+    #gateThemeToggleBtn, #themeToggleBtn { width: 2.35rem; height: 2.35rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    svg { width: 1.1rem; height: 1.1rem; display: inline-block; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== LOGIN GATE SCREEN ==================== -->
+  <div id="loginGateScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-indigo-50/40 to-slate-100 dark:from-slate-950 dark:via-indigo-950/20 dark:to-slate-950">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">Kho Tài Liệu Mở</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Vui lòng đăng nhập để truy cập kho tài liệu</p>
+          </div>
+        </div>
+        <button id="gateThemeToggleBtn" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Đổi giao diện sáng tối">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+
+      <!-- Mode Switch -->
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium">
+        <button id="gateTabLoginBtn" type="button" class="py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">
+          Đăng nhập
+        </button>
+        <button id="gateTabRegisterBtn" type="button" class="py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all">
+          Tạo User mới
+        </button>
+      </div>
+
+      <!-- Gate Form -->
+      <form id="gateAuthForm" class="space-y-3.5">
+        <div id="gateNameWrap" class="hidden">
+          <label for="gateNameInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Họ và tên <span class="text-rose-500">*</span></label>
+          <input id="gateNameInput" type="text" placeholder="VD: Nguyễn Văn A" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div id="gateRoleNotice" class="hidden p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 text-[11px] text-slate-600 dark:text-slate-300">
+          Tài khoản đăng ký mới mặc định có quyền <strong>Người xem</strong> (chỉ xem và tải mẫu tài liệu). Các quyền đăng tài liệu hoặc quản trị do Admin cấp.
+        </div>
+
+        <div>
+          <label for="gateEmailInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email <span class="text-rose-500">*</span></label>
+          <input id="gateEmailInput" type="email" required placeholder="tenban@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <label for="gatePasswordInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Mật khẩu <span class="text-rose-500">*</span></label>
+          <input id="gatePasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div id="gateFormMessage" class="hidden text-xs p-3 rounded-xl"></div>
+
+        <button id="gateSubmitBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span id="gateSubmitLabel">Đăng nhập vào kho tài liệu</span>
+        </button>
+      </form>
+
+
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL (VISIBLE AFTER LOGIN) ==================== -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="folder-open" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="siteTitleDisplay" class="text-base sm:text-lg font-bold tracking-tight truncate">Kho Tài Liệu Mở</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">Lưu trữ công khai • Sẵn sàng GitHub Pages</p>
+        </div>
+      </div>
+
+      <!-- Desktop Search -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInputDesktop"
+            type="text"
+            placeholder="Tìm theo tên tài liệu, thẻ, tác giả..."
+            class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all"
+          />
+          <button
+            id="clearSearchDesktop"
+            type="button"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            aria-label="Xóa tìm kiếm"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="openAuthModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+          title="Quản lý tài khoản User"
+        >
+          <i data-lucide="user-check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+          <span id="authHeaderLabel" class="hidden sm:inline">Tài khoản</span>
+        </button>
+
+        <button
+          id="openSyncApiModalBtn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+          title="Cấu hình API đồng bộ tài liệu cho tất cả mọi người"
+        >
+          <i data-lucide="cloud" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          <span class="hidden sm:inline">API Đồng bộ</span>
+        </button>
+
+        <button
+          id="openGithubModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+          title="Kết nối GitHub & Hướng dẫn đưa lên mạng"
+        >
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">GitHub</span>
+        </button>
+
+        <button
+          id="openAddModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors"
+        >
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Thêm tài liệu</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
+          aria-label="Chuyển giao diện sáng tối"
+          title="Chuyển giao diện sáng / tối"
+        >
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative w-full">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="searchInputMobile"
+          type="text"
+          placeholder="Tìm tài liệu, thẻ, tác giả..."
+          class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all"
+        />
+        <button
+          id="clearSearchMobile"
+          type="button"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+          aria-label="Xóa tìm kiếm"
+        >
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Overview & GitHub Sync Status Banner -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Chế độ công khai (Lưu cục bộ & Xuất GitHub)</span>
+            </span>
+            <button id="refreshGithubBtn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span>Làm mới từ GitHub</span>
+            </button>
+            <button id="syncDocsNowBtn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 transition-colors">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span>Đồng bộ tài liệu</span>
+            </button>
+            <span id="roleStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <i data-lucide="shield" class="w-3 h-3"></i>
+              <span id="roleStatusText">Quyền: Người xem (Chỉ xem &amp; tải mẫu)</span>
+            </span>
+
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Mọi người có thể tìm kiếm, xem trước và tải xuống tài liệu mà không cần đăng nhập. Dùng nút <strong class="text-slate-800 dark:text-slate-200">GitHub</strong> để đồng bộ kho lưu trữ hoặc xuất file <code class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">index.html</code> đưa lên GitHub Pages.
+          </p>
+        </div>
+
+        <!-- Compact KPI Stats -->
+        <div class="grid grid-cols-3 gap-3 shrink-0">
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-center">
+            <div id="statTotalDocs" class="text-lg font-bold text-indigo-600 dark:text-indigo-400">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Tài liệu</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-center">
+            <div id="statCategories" class="text-lg font-bold text-slate-800 dark:text-slate-100">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Danh mục</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-center">
+            <div id="statTotalViews" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Lượt xem</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & View Controls -->
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin"></div>
+
+      <!-- Format, Sort & View Mode -->
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button
+          id="templateOnlyToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          title="Lọc nhanh các mẫu tài liệu dùng chung"
+        >
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span>Mẫu dùng chung</span>
+        </button>
+
+        <select
+          id="typeFilterSelect"
+          aria-label="Lọc theo định dạng"
+          class="px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
+        >
+          <option value="all">Tất cả định dạng</option>
+          <option value="pdf">PDF</option>
+          <option value="docx">Word (DOCX)</option>
+          <option value="xlsx">Excel (XLSX)</option>
+          <option value="pptx">Slide (PPTX)</option>
+          <option value="md">Ghi chú / Markdown</option>
+          <option value="link">Liên kết web</option>
+          <option value="other">Tệp khác</option>
+        </select>
+
+        <select
+          id="sortSelect"
+          aria-label="Sắp xếp tài liệu"
+          class="px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
+        >
+          <option value="newest">Mới nhất</option>
+          <option value="views">Xem nhiều nhất</option>
+          <option value="title">Tên A → Z</option>
+        </select>
+
+        <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+          <button
+            id="viewGridBtn"
+            type="button"
+            class="p-1.5 rounded-lg text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 dark:text-indigo-400 transition-colors"
+            title="Hiển thị dạng lưới"
+            aria-label="Hiển thị dạng lưới"
+          >
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          </button>
+          <button
+            id="viewListBtn"
+            type="button"
+            class="p-1.5 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
+            title="Hiển thị dạng danh sách"
+            aria-label="Hiển thị dạng danh sách"
+          >
+            <i data-lucide="list" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter Info -->
+    <div id="filterInfoBar" class="hidden flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-800/50 px-3.5 py-2 rounded-xl">
+      <span id="filterInfoText"></span>
+      <button id="resetFiltersBtn" type="button" class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Đặt lại bộ lọc</button>
+    </div>
+
+    <!-- Documents Container -->
+    <section id="docsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center mb-3">
+        <i data-lucide="file-search" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200">Không tìm thấy tài liệu phù hợp</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">Thử thay đổi từ khóa tìm kiếm, chọn danh mục khác hoặc thêm tài liệu mới vào kho lưu trữ.</p>
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <button id="emptyResetBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Xóa bộ lọc</button>
+        <button id="emptyAddBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white">Thêm tài liệu</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Kho Tài Liệu Mở — Tệp HTML độc lập, lưu trữ miễn phí trên GitHub Pages.</span>
+      <div id="footerAdminActions" class="flex items-center gap-3">
+        <button id="footerExportHtmlBtn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Xuất file index.html</button>
+        <span>•</span>
+        <button id="footerGuideBtn" type="button" class="hover:text-slate-800 dark:hover:text-slate-200 hover:underline">Hướng dẫn Up GitHub</button>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <!-- ==================== VIEW DOCUMENT MODAL ==================== -->
+  <div id="viewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div id="viewDocIconWrap" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
+          <div class="min-w-0">
+            <h2 id="viewDocTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 leading-snug"></h2>
+            <div id="viewDocMeta" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-1"></div>
+          </div>
+        </div>
+        <button id="closeViewModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto scrollbar-thin flex-1 space-y-4">
+        <p id="viewDocDesc" class="text-sm text-slate-600 dark:text-slate-300"></p>
+        <div id="viewDocTags" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Preview Area -->
+        <div id="viewDocPreviewArea" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-4 overflow-x-auto"></div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="viewCopyLinkBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            <i data-lucide="link" class="w-4 h-4"></i>
+            <span>Sao chép liên kết</span>
+          </button>
+          <button id="viewCopyContentBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-300 transition-colors">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Dùng mẫu này</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="viewDeleteDocBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Xóa</span>
+          </button>
+          <a id="viewOpenExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Mở / Tải xuống</span>
+          </a>
+          <button id="viewDownloadLocalBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Tải tệp xuống</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD DOCUMENT MODAL ==================== -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-bold">Thêm tài liệu mới</h2>
+        <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="px-5 pt-4">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium">
+          <button id="addTabLinkBtn" type="button" class="py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">
+            Link / Ghi chú trực tiếp
+          </button>
+          <button id="addTabFileBtn" type="button" class="py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all">
+            Tải tệp từ máy tính
+          </button>
+        </div>
+      </div>
+
+      <form id="addDocForm" class="p-5 overflow-y-auto scrollbar-thin space-y-4">
+        <!-- File Upload Dropzone (only in file tab) -->
+        <div id="fileUploadSection" class="hidden">
+          <label for="docFileInput" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-xl p-5 text-center cursor-pointer transition-colors bg-slate-50/70 dark:bg-slate-800/40">
+            <i data-lucide="upload-cloud" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+            <p id="fileDropLabel" class="text-sm font-medium text-slate-700 dark:text-slate-200">Chọn tệp từ máy tính</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hỗ trợ PDF, Word, Excel, Slide, Markdown, Ảnh... (tệp ≤ 2MB sẽ lưu sẵn để xem trực tiếp)</p>
+            <input id="docFileInput" type="file" class="hidden" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label for="docTitleInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Tên tài liệu <span class="text-rose-500">*</span></label>
+            <input id="docTitleInput" type="text" required placeholder="VD: Quy trình làm việc nhóm 2026" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label for="docCategoryInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Danh mục</label>
+            <select id="docCategoryInput" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500">
+              <option value="Học tập">Học tập</option>
+              <option value="Hành chính">Hành chính</option>
+              <option value="Kỹ thuật">Kỹ thuật</option>
+              <option value="Báo cáo">Báo cáo</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="docTypeInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Định dạng</label>
+            <select id="docTypeInput" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500">
+              <option value="pdf">PDF</option>
+              <option value="docx">Word (DOCX)</option>
+              <option value="xlsx">Excel (XLSX)</option>
+              <option value="pptx">Slide (PPTX)</option>
+              <option value="md">Ghi chú / Markdown</option>
+              <option value="link">Liên kết web</option>
+              <option value="other">Tệp khác</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="docAuthorInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Người đăng</label>
+            <input id="docAuthorInput" type="text" placeholder="VD: Quản trị viên" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label for="docSizeInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Dung lượng (tùy chọn)</label>
+            <input id="docSizeInput" type="text" placeholder="VD: 1.4 MB" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div class="sm:col-span-2" id="urlFieldWrap">
+            <label for="docUrlInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Đường dẫn tệp (Google Drive, GitHub, PDF...)</label>
+            <input id="docUrlInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="docDescInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Mô tả ngắn</label>
+            <input id="docDescInput" type="text" placeholder="Tóm tắt nội dung chính của tài liệu..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="docTagsInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Thẻ từ khóa (ngăn cách bởi dấu phẩy)</label>
+            <input id="docTagsInput" type="text" placeholder="VD: hướng dẫn, nội bộ, 2026" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="docContentInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nội dung xem nhanh / Ghi chú (hỗ trợ Markdown)</label>
+            <textarea id="docContentInput" rows="4" placeholder="Nhập nội dung tài liệu hoặc tóm tắt chi tiết để mọi người đọc trực tiếp trên web..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <div class="sm:col-span-2 flex items-center gap-2 pt-1">
+            <input id="docIsTemplateInput" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <label for="docIsTemplateInput" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 select-none cursor-pointer">
+              Đánh dấu là <strong>Mẫu tài liệu dùng chung</strong> (hiển thị nổi bật để mọi người sao chép và dùng lại)
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelAddModalBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Hủy</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">Lưu vào kho</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GITHUB & PUBLISH MODAL ==================== -->
+  <div id="githubModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="github" class="w-5 h-5"></i>
+          <h2 class="text-base sm:text-lg font-bold">GitHub Pages & Đồng bộ kho lưu trữ</h2>
+        </div>
+        <button id="closeGithubModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-4">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium">
+          <button id="ghTabGuideBtn" type="button" class="py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">
+            Xuất file & Hướng dẫn Up
+          </button>
+          <button id="ghTabSyncBtn" type="button" class="py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all">
+            Tự động đọc từ Repo GitHub
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto scrollbar-thin space-y-5">
+        <!-- Tab 1: Export & Deploy Guide -->
+        <div id="ghGuidePanel" class="space-y-4">
+          <div class="p-4 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold text-indigo-950 dark:text-indigo-200">Xuất bản trang web hoàn chỉnh</h3>
+                <p class="text-xs text-indigo-800/80 dark:text-indigo-300/80 mt-0.5">
+                  Tải về tệp <code>index.html</code> đã đóng gói sẵn toàn bộ tài liệu bạn vừa thêm. Chỉ cần tải lên GitHub là mọi người đều xem được ngay.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="exportHtmlBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Tải file index.html</span>
+              </button>
+              <button id="exportJsonBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-colors">
+                <i data-lucide="file-json" class="w-4 h-4"></i>
+                <span>Sao lưu JSON</span>
+              </button>
+              <label for="importJsonInput" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer transition-colors">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                <span>Nhập JSON</span>
+                <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100">4 bước đưa trang web lên GitHub Pages (miễn phí)</h3>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>Đăng nhập <strong>github.com</strong> → bấm <strong>New repository</strong> → đặt tên (VD: <code>kho-tai-lieu</code>), chọn <strong>Public</strong> rồi bấm <strong>Create repository</strong>.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span>Bấm <strong>uploading an existing file</strong>, kéo thả tệp <code>index.html</code> vừa tải vào rồi bấm <strong>Commit changes</strong>.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>Vào tab <strong>Settings</strong> → mục <strong>Pages</strong> → ở phần <em>Branch</em> chọn <strong>main</strong> / <strong>/(root)</strong> → bấm <strong>Save</strong>.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <span>Chờ khoảng 1 phút, GitHub sẽ cấp đường dẫn công khai dạng <code>https://&lt;ten-tai-khoan&gt;.github.io/kho-tai-lieu/</code> để chia sẻ cho mọi người.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Tab 2: Live GitHub Repo Sync -->
+        <div id="ghSyncPanel" class="hidden space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Nhập thông tin kho GitHub công khai (Public Repo). Trang web sẽ tự động quét mọi tệp tài liệu trong thư mục đó qua GitHub API để mọi người xem và tải xuống mà không cần sửa code.
+          </p>
+          <form id="githubSyncForm" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="ghOwnerInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Tên tài khoản / Tổ chức <span class="text-rose-500">*</span></label>
+                <input id="ghOwnerInput" type="text" required placeholder="VD: nguyenvana" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="ghRepoInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Tên Repository <span class="text-rose-500">*</span></label>
+                <input id="ghRepoInput" type="text" required placeholder="VD: kho-tai-lieu" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="ghBranchInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nhánh (Branch)</label>
+                <input id="ghBranchInput" type="text" value="main" placeholder="main" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="ghPathInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Thư mục chứa tài liệu (để trống = thư mục gốc)</label>
+                <input id="ghPathInput" type="text" placeholder="VD: docs hoặc tai-lieu" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div id="ghSyncMessage" class="hidden text-xs p-3 rounded-xl"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="disconnectGithubBtn" type="button" class="hidden px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
+                Ngắt kết nối GitHub
+              </button>
+              <button id="connectGithubSubmitBtn" type="submit" class="ml-auto inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                <i data-lucide="cloud-download" class="w-4 h-4"></i>
+                <span>Kết nối & Tải tài liệu</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== USER & API KEY MODAL ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          <h2 class="text-base sm:text-lg font-bold">Quản lý Tài khoản User</h2>
+        </div>
+        <button id="closeAuthModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Current Logged-in Session Bar -->
+      <div id="loggedInUserBar" class="hidden px-5 py-3 bg-emerald-50/80 dark:bg-emerald-950/40 border-b border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="loggedInAvatar" class="w-8 h-8 rounded-full bg-indigo-600 text-white font-semibold text-xs flex items-center justify-center shrink-0">U</div>
+          <div class="min-w-0">
+            <div id="loggedInName" class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 truncate"></div>
+            <div id="loggedInMeta" class="text-[11px] text-slate-600 dark:text-slate-400 truncate"></div>
+          </div>
+        </div>
+        <button id="logoutUserBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 shrink-0 transition-colors">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Đăng xuất</span>
+        </button>
+      </div>
+
+      <!-- Non-admin Notice -->
+      <div id="viewerOnlyAccountNote" class="hidden px-5 py-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
+        <p>Tài khoản của bạn hiện có quyền <strong id="viewerNoteRole">Người xem</strong> (chỉ xem và tải mẫu tài liệu).</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Nếu cần quyền đăng tải tài liệu hoặc quản trị hệ thống, vui lòng liên hệ Quản trị viên (Admin) để được cấp quyền.</p>
+      </div>
+
+      <!-- Admin-only Tabs -->
+      <div id="adminAuthTabsWrap" class="px-5 pt-4">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium">
+          <button id="authTabAccountBtn" type="button" class="py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">
+            Tạo User mới
+          </button>
+          <button id="authTabListBtn" type="button" class="py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all">
+            Cấp quyền User (<span id="userCountBadge">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="adminAuthPanelsWrap" class="p-5 overflow-y-auto scrollbar-thin space-y-4">
+        <!-- Tab 1: Create User / Login -->
+        <div id="authAccountPanel" class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-0.5 text-xs font-medium">
+              <button id="authModeRegisterBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition-colors">Tạo User mới</button>
+              <button id="authModeLoginBtn" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Đăng nhập</button>
+            </div>
+            <span id="authActiveProviderHint" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Nguồn: Cục bộ</span>
+          </div>
+
+          <form id="authUserForm" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div id="authNameWrap">
+                <label for="authNameInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Họ và tên <span class="text-rose-500">*</span></label>
+                <input id="authNameInput" type="text" placeholder="VD: Nguyễn Văn A" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div id="authRoleWrap">
+                <label for="authRoleInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Vai trò</label>
+                <select id="authRoleInput" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500">
+                  <option value="Người xem">Người xem (Chỉ xem &amp; tải mẫu)</option>
+                  <option value="Thành viên">Thành viên (Xem, tải &amp; Đăng tài liệu)</option>
+                  <option value="Quản trị viên">Quản trị viên (Toàn quyền &amp; Cấp quyền)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="authEmailInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email <span class="text-rose-500">*</span></label>
+                <input id="authEmailInput" type="email" required placeholder="user@example.com" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="authPasswordInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Mật khẩu (tối thiểu 6 ký tự) <span class="text-rose-500">*</span></label>
+                <input id="authPasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div id="authFormMessage" class="hidden text-xs p-3 rounded-xl"></div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button id="authSubmitBtn" type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span id="authSubmitLabel">Tạo tài khoản User</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Users Directory -->
+        <div id="authListPanel" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Danh sách tài khoản đã tạo trên trang web này.</p>
+            <button id="quickAddUserBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Tạo User mới</span>
+            </button>
+          </div>
+          <div id="usersListContainer" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD DOCS SYNC API MODAL (ADMIN) ==================== -->
+  <div id="syncApiModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden modal-panel">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="cloud" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          <h2 class="text-base sm:text-lg font-bold">API Đồng bộ tài liệu cho mọi người</h2>
+        </div>
+        <button id="closeSyncApiModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto scrollbar-thin space-y-4">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          Gắn API lưu trữ đám mây để mỗi khi Admin hoặc Thành viên thêm/xóa tài liệu, <strong>tất cả mọi người đăng nhập vào web đều tự động nhận được danh sách tài liệu mới nhất</strong>.
+        </p>
+
+        <form id="syncApiForm" class="space-y-3.5">
+          <div>
+            <label for="syncProviderSelect" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Dịch vụ API đồng bộ</label>
+            <select id="syncProviderSelect" class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500">
+              <option value="none">Tắt đồng bộ Cloud (Chỉ dùng dữ liệu trong file)</option>
+              <option value="firebase-firestore">Firebase Cloud Firestore (Ổn định nhất — Khuyên dùng)</option>
+              <option value="firebase-rtdb">Firebase Realtime Database</option>
+              <option value="supabase-table">Supabase REST Table (Miễn phí)</option>
+              <option value="custom-json">Custom REST API / JSONBin.io</option>
+            </select>
+          </div>
+
+          <div id="syncFieldsWrap" class="hidden space-y-3">
+            <div>
+              <label id="syncEndpointLabel" for="syncEndpointInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">API Endpoint URL / Project ID <span class="text-rose-500">*</span></label>
+              <input id="syncEndpointInput" type="text" placeholder="VD: key-wed-tai-lieu hoặc https://..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 font-mono" />
+            </div>
+
+            <div>
+              <label for="syncApiKeyInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">API Key / Secret Token (nếu dịch vụ yêu cầu)</label>
+              <input id="syncApiKeyInput" type="password" placeholder="Supabase Anon Key / JSONBin X-Master-Key / Bearer Token..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 font-mono" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+              <div class="font-semibold text-slate-800 dark:text-slate-100">Hướng dẫn cấu hình nhanh:</div>
+              <p id="syncProviderGuideText"></p>
+            </div>
+          </div>
+
+          <div id="syncApiMessage" class="hidden text-xs p-3 rounded-xl"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="pushDocsToApiBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition-colors">
+              <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+              <span>Đẩy tài liệu lên Cloud</span>
+            </button>
+            <button type="submit" class="ml-auto inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+              <i data-lucide="cloud-download" class="w-4 h-4"></i>
+              <span>Lưu &amp; Đồng bộ ngay</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM DELETE MODAL ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 modal-panel">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Xác nhận xóa tài liệu?</h3>
+          <p id="confirmDeleteText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelConfirmBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Hủy</button>
+        <button id="confirmDeleteBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-rose-600 hover:bg-rose-700 text-white">Xóa tài liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH API KEY & QUYỀN ADMIN (CHỈNH SỬA TRỰC TIẾP TRONG SOURCE)
+    // - provider: 'firebase' (Firebase Auth) hoặc 'supabase' (Supabase Auth)
+    // - apiKey: Web API Key (Firebase) hoặc Anon Key (Supabase)
+    // - projectUrl: Chỉ điền khi dùng 'supabase' (VD: 'https://xxxx.supabase.co')
+    // - adminEmails: Danh sách email có quyền Quản trị viên (Admin) toàn quyền
+    //   Mọi tài khoản tự đăng ký mới sẽ mặc định là 'Người xem' (chỉ xem & tải mẫu)
+    // =========================================================================
+    const AUTH_API_CONFIG = {
+      provider: 'firebase',
+      apiKey: 'AIzaSyApHJeX27nvBoLWLGkLVIDZd3tI9pK7r1I',
+      projectUrl: '',
+      adminEmails: ['leconghoanganh3108@gmail.com'],
+    };
+
+    // ==================== EMBEDDED INITIAL DATA (AUTO-UPDATED ON EXPORT) ====================
+    /* __INITIAL_DATA_START__ */
+    const INITIAL_GITHUB_CONFIG = null;
+    const INITIAL_SYNC_API_CONFIG = {
+      provider: 'firebase-firestore', // 'none' | 'firebase-firestore' | 'firebase-rtdb' | 'supabase-table' | 'custom-json'
+      endpointUrl: 'key-wed-tai-lieu',
+      apiKey: '',
+    };
+    const INITIAL_USERS = [];
+    const INITIAL_DOCS = [
+      {
+        id: 'doc-template-meeting',
+        title: 'Mẫu Biên Bản Họp Nhóm & Bảng Giao Việc Dùng Chung',
+        category: 'Hành chính',
+        type: 'md',
+        author: 'Ban Điều Hành',
+        date: '2026-12-02',
+        size: '8 KB',
+        views: 85,
+        url: '',
+        isTemplate: true,
+        description: 'Mẫu chuẩn ghi nhận nội dung cuộc họp, quyết định thống nhất và danh sách đầu việc kèm hạn hoàn thành cho mọi thành viên dùng chung.',
+        tags: ['mẫu dùng chung', 'biên bản họp', 'giao việc'],
+        content: `# BIÊN BẢN HỌP NHÓM
+
+- **Thời gian:** .../..../2026 (Từ ...h... đến ...h...)
+- **Địa điểm / Kênh họp:** Trực tiếp / Google Meet
+- **Thành phần tham dự:** ...
+
+## 1. Nội dung trao đổi chính
+- Mục tiêu tuần / tháng:
+- Các vấn đề cần tháo gỡ:
+
+## 2. Kết luận & Phân công công việc
+1. **[Tên đầu việc 1]** — Phụ trách: ... — Hạn hoàn thành: ...
+2. **[Tên đầu việc 2]** — Phụ trách: ... — Hạn hoàn thành: ...
+
+> Bấm nút **Dùng mẫu này** bên dưới để sao chép nhanh toàn bộ khung biên bản.`
+      },
+      {
+        id: 'doc-1',
+        title: 'Hướng dẫn sử dụng Kho Tài Liệu & Đưa lên GitHub Pages',
+        category: 'Kỹ thuật',
+        type: 'md',
+        author: 'Quản trị viên',
+        date: '2026-12-01',
+        size: '14 KB',
+        views: 128,
+        url: '',
+        description: 'Tài liệu hướng dẫn cách quản lý danh mục, thêm tệp mới và xuất bản trang web miễn phí trên GitHub Pages.',
+        tags: ['hướng dẫn', 'github', 'bắt đầu'],
+        content: `# Chào mừng đến với Kho Tài Liệu Mở\n\nTrang web này được thiết kế dưới dạng **một tệp HTML duy nhất** để bạn có thể đăng tải lên GitHub Pages trong vòng 2 phút.\n\n## Cách hoạt động\n1. **Thêm tài liệu trực tiếp**: Nhấn nút **Thêm tài liệu** ở góc trên để thêm đường dẫn (Google Drive, PDF, GitHub) hoặc viết ghi chú Markdown.\n2. **Tải tệp từ máy**: Các tệp nhỏ (≤ 2MB) như PDF, ảnh, Markdown sẽ được nhúng sẵn để xem trước ngay trong trình duyệt.\n3. **Xuất bản cho mọi người**: Mở mục **GitHub → Tải file index.html**, sau đó kéo thả lên kho GitHub công khai.\n\n## Tự động đồng bộ Repo GitHub\nNếu bạn muốn quản lý nhiều tệp PDF/Word/Excel lớn, hãy tải các tệp đó vào một thư mục trên GitHub (ví dụ thư mục \`docs/\`), sau đó dùng tab **Tự động đọc từ Repo GitHub** để trang web tự lấy danh sách tệp mới nhất.`
+      },
+      {
+        id: 'doc-2',
+        title: 'Mẫu Kế Hoạch Dự Án & Phân Công Công Việc 2026',
+        isTemplate: true,
+        category: 'Báo cáo',
+        type: 'xlsx',
+        author: 'Ban Điều Hành',
+        date: '2026-11-28',
+        size: '245 KB',
+        views: 94,
+        url: 'https://github.com',
+        description: 'Bảng mẫu theo dõi tiến độ dự án theo tuần, phân bổ nhân sự, mốc bàn giao và ngân sách dự kiến.',
+        tags: ['kế hoạch', 'biểu mẫu', 'excel'],
+        content: `## Cấu trúc bảng tính\n- **Sheet 1 (Tổng quan):** Tiến độ hoàn thành theo phần trăm và trạng thái từng hạng mục.\n- **Sheet 2 (Lịch trình):** Mốc thời gian chi tiết theo tuần và người phụ trách chính.\n- **Sheet 3 (Ngân sách):** Dự toán so với thực chi.\n\n> Thay thế đường dẫn liên kết của tài liệu này bằng link Google Sheet hoặc tệp Excel trên GitHub của bạn.`
+      },
+      {
+        id: 'doc-3',
+        title: 'Quy Chuẩn Trình Bày Văn Bản Hành Chính Nội Bộ',
+        isTemplate: true,
+        category: 'Hành chính',
+        type: 'docx',
+        author: 'Phòng Hành Chính',
+        date: '2026-11-25',
+        size: '1.2 MB',
+        views: 76,
+        url: 'https://github.com',
+        description: 'Quy định phông chữ, căn lề, đánh số trang và thể thức ban hành văn bản, công văn, biên bản họp.',
+        tags: ['hành chính', 'văn bản', 'quy chuẩn'],
+        content: `## Tóm tắt thông số định dạng\n- **Khổ giấy:** A4 (210mm × 297mm)\n- **Phông chữ:** Times New Roman, bộ mã Unicode\n- **Cỡ chữ nội dung:** 13pt – 14pt, giãn dòng 1.15 – 1.3\n- **Căn lề:** Trên 20mm, Dưới 20mm, Trái 30mm, Phải 15mm`
+      },
+      {
+        id: 'doc-4',
+        title: 'Cẩm Nang Tự Học Git & GitHub Cho Người Mới',
+        category: 'Học tập',
+        type: 'pdf',
+        author: 'Nhóm Kỹ Thuật',
+        date: '2026-11-20',
+        size: '3.8 MB',
+        views: 152,
+        url: 'https://docs.github.com/en/pages',
+        description: 'Tổng hợp các thao tác cơ bản: tạo repository, tải tệp, quản lý phiên bản và bật GitHub Pages.',
+        tags: ['git', 'github pages', 'học tập'],
+        content: `## Các lệnh Git thường dùng\n\`\`\`bash\ngit init\ngit add .\ngit commit -m "Cap nhat tai lieu"\ngit push -u origin main\n\`\`\`\n\nNếu không dùng dòng lệnh, bạn vẫn có thể kéo thả trực tiếp tệp trên giao diện web của GitHub.`
+      },
+      {
+        id: 'doc-5',
+        title: 'Bộ Slide Giới Thiệu Tổng Quan & Định Hướng Quý IV',
+        isTemplate: true,
+        category: 'Báo cáo',
+        type: 'pptx',
+        author: 'Phòng Truyền Thông',
+        date: '2026-11-15',
+        size: '6.4 MB',
+        views: 63,
+        url: 'https://github.com',
+        description: 'Bản trình chiếu tổng kết kết quả đạt được, chỉ số nổi bật và mục tiêu trọng tâm trong quý tới.',
+        tags: ['slide', 'báo cáo', 'trình chiếu'],
+        content: `## Danh mục nội dung trình chiếu\n1. Tổng quan kết quả hoạt động\n2. Các dự án trọng điểm đã hoàn thành\n3. Bài học kinh nghiệm & đề xuất cải tiến\n4. Lộ trình triển khai giai đoạn tiếp theo`
+      },
+      {
+        id: 'doc-6',
+        title: 'Danh Mục Tài Nguyên Học Tập & Công Cụ Miễn Phí',
+        category: 'Học tập',
+        type: 'link',
+        author: 'Cộng Đồng',
+        date: '2026-11-10',
+        size: 'Liên kết',
+        views: 110,
+        url: 'https://developer.mozilla.org/',
+        description: 'Tổng hợp các trang tài liệu lập trình, thiết kế, kho biểu tượng và công cụ làm việc trực tuyến miễn phí.',
+        tags: ['tài nguyên', 'miễn phí', 'công cụ'],
+        content: `## Nhóm tài nguyên gợi ý\n- **MDN Web Docs:** Tài liệu chuẩn về HTML, CSS, JavaScript.\n- **GitHub Pages:** Lưu trữ trang web tĩnh miễn phí kèm HTTPS.\n- **Lucide Icons:** Bộ biểu tượng mã nguồn mở gọn nhẹ.`
+      }
+    ];
+    /* __INITIAL_DATA_END__ */
+
+    // ==================== STORAGE KEYS & STATE ====================
+    const STORAGE_KEY_DOCS = 'open_doc_hub_docs_v1';
+    const STORAGE_KEY_GH = 'open_doc_hub_gh_v1';
+    const STORAGE_KEY_THEME = 'open_doc_hub_theme_v1';
+    const STORAGE_KEY_USERS = 'open_doc_hub_users_v1';
+    const STORAGE_KEY_SESSION = 'open_doc_hub_session_v1';
+    const STORAGE_KEY_SYNC = 'open_doc_hub_sync_api_v1';
+
+    const state = {
+      docs: [],
+      githubConfig: null,
+      isGithubSynced: false,
+      syncApiConfig: { provider: 'none', endpointUrl: '', apiKey: '' },
+      isCloudSynced: false,
+      users: [],
+      currentUser: null,
+      authFormMode: 'register',
+      gateFormMode: 'login',
+      search: '',
+      category: 'Tất cả',
+      typeFilter: 'all',
+      templateOnly: false,
+      sort: 'newest',
+      viewMode: 'grid',
+      activeDocId: null,
+      pendingDeleteId: null,
+      addMode: 'link',
+      uploadedFileMeta: null,
+    };
+
+    const TYPE_META = {
+      pdf:  { label: 'PDF',   icon: 'file-text',        badge: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800/60',     iconBg: 'bg-rose-100 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400' },
+      docx: { label: 'Word',  icon: 'file-type-2',      badge: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800/60',     iconBg: 'bg-blue-100 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400' },
+      xlsx: { label: 'Excel', icon: 'file-spreadsheet', badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60', iconBg: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400' },
+      pptx: { label: 'Slide', icon: 'presentation',     badge: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/60', iconBg: 'bg-amber-100 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400' },
+      md:   { label: 'Ghi chú', icon: 'file-code',      badge: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700',  iconBg: 'bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+      link: { label: 'Link',  icon: 'globe',            badge: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60', iconBg: 'bg-indigo-100 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400' },
+      other:{ label: 'Tệp',   icon: 'file',             badge: 'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border-purple-200 dark:border-purple-800/60', iconBg: 'bg-purple-100 text-purple-600 dark:bg-purple-950/70 dark:text-purple-400' },
+    };
+
+    // ==================== SAFE STORAGE HELPERS ====================
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignore storage quota or sandbox restriction
+      }
+    }
+
+    function safeRemoveStorage(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || isNaN(bytes)) return '—';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function formatDate(isoStr) {
+      if (!isoStr) return '—';
+      const parts = String(isoStr).split('-');
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return isoStr;
+    }
+
+    function detectTypeFromFilename(filename) {
+      const ext = (filename.split('.').pop() || '').toLowerCase();
+      if (ext === 'pdf') return 'pdf';
+      if (['doc', 'docx', 'rtf', 'odt'].includes(ext)) return 'docx';
+      if (['xls', 'xlsx', 'csv', 'ods'].includes(ext)) return 'xlsx';
+      if (['ppt', 'pptx', 'key', 'odp'].includes(ext)) return 'pptx';
+      if (['md', 'markdown', 'txt'].includes(ext)) return 'md';
+      return 'other';
+    }
+
+    function renderSimpleMarkdown(md) {
+      const raw = String(md || '').trim();
+      if (!raw) return '';
+      const escaped = escapeHtml(raw);
+      // Code blocks
+      const blocks = [];
+      let text = escaped.replace(/```(\w*)\n([\s\S]*?)```/g, (_, _lang, code) => {
+        const idx = blocks.length;
+        blocks.push(`<pre><code>${code.trim()}</code></pre>`);
+        return `__CODE_BLOCK_${idx}__`;
+      });
+
+      const lines = text.split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+
+      const inlineFmt = (line) => line
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeLists();
+          continue;
+        }
+        if (/^__CODE_BLOCK_\d+__$/.test(line)) {
+          closeLists();
+          html += line;
+          continue;
+        }
+        if (line.startsWith('### ')) {
+          closeLists();
+          html += `<h3>${inlineFmt(line.slice(4))}</h3>`;
+        } else if (line.startsWith('## ')) {
+          closeLists();
+          html += `<h2>${inlineFmt(line.slice(3))}</h2>`;
+        } else if (line.startsWith('# ')) {
+          closeLists();
+          html += `<h1>${inlineFmt(line.slice(2))}</h1>`;
+        } else if (line.startsWith('&gt; ')) {
+          closeLists();
+          html += `<blockquote>${inlineFmt(line.slice(5))}</blockquote>`;
+        } else if (/^[-*]\s+/.test(line)) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${inlineFmt(line.replace(/^[-*]\s+/, ''))}</li>`;
+        } else if (/^\d+\.\s+/.test(line)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${inlineFmt(line.replace(/^\d+\.\s+/, ''))}</li>`;
+        } else {
+          closeLists();
+          html += `<p>${inlineFmt(line)}</p>`;
+        }
+      }
+      closeLists();
+
+      blocks.forEach((b, idx) => {
+        html = html.replace(`__CODE_BLOCK_${idx}__`, b);
+      });
+      return html;
+    }
+
+    function showToast(message, variant = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = variant === 'error'
+        ? 'bg-rose-600 text-white'
+        : variant === 'success'
+        ? 'bg-emerald-600 text-white'
+        : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-200 ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Đã sao chép liên kết!', 'success');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép liên kết!', 'success');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.', 'error');
+      }
+      ta.remove();
+    }
+
+    // ==================== THEME ====================
+    function initTheme() {
+      const saved = safeGetStorage(STORAGE_KEY_THEME);
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      safeSetStorage(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+    }
+
+    // ==================== DATA LOADING & PERSISTENCE ====================
+    function saveLocalDocs() {
+      if (state.isGithubSynced) return;
+      safeSetStorage(STORAGE_KEY_DOCS, JSON.stringify(state.docs));
+    }
+
+    function initData() {
+      const savedGh = safeGetStorage(STORAGE_KEY_GH);
+      if (savedGh) {
+        try {
+          state.githubConfig = JSON.parse(savedGh);
+        } catch (e) {
+          state.githubConfig = INITIAL_GITHUB_CONFIG;
+        }
+      } else {
+        state.githubConfig = INITIAL_GITHUB_CONFIG;
+      }
+
+      const savedDocs = safeGetStorage(STORAGE_KEY_DOCS);
+      if (savedDocs) {
+        try {
+          const parsed = JSON.parse(savedDocs);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.docs = parsed;
+          } else {
+            state.docs = INITIAL_DOCS.map((d) => ({ ...d }));
+          }
+        } catch (e) {
+          state.docs = INITIAL_DOCS.map((d) => ({ ...d }));
+        }
+      } else {
+        state.docs = INITIAL_DOCS.map((d) => ({ ...d }));
+      }
+
+      const savedUsers = safeGetStorage(STORAGE_KEY_USERS);
+      if (savedUsers) {
+        try {
+          const parsedUsers = JSON.parse(savedUsers);
+          state.users = Array.isArray(parsedUsers) ? parsedUsers : INITIAL_USERS.map((u) => ({ ...u }));
+        } catch (e) {
+          state.users = INITIAL_USERS.map((u) => ({ ...u }));
+        }
+      } else {
+        state.users = INITIAL_USERS.map((u) => ({ ...u }));
+      }
+
+      const savedSession = safeGetStorage(STORAGE_KEY_SESSION);
+      if (savedSession) {
+        try {
+          state.currentUser = JSON.parse(savedSession);
+        } catch (e) {
+          state.currentUser = null;
+        }
+      }
+
+      const savedSync = safeGetStorage(STORAGE_KEY_SYNC);
+      if (savedSync) {
+        try {
+          state.syncApiConfig = Object.assign({ provider: 'none', endpointUrl: '', apiKey: '' }, JSON.parse(savedSync));
+        } catch (e) {
+          state.syncApiConfig = Object.assign({ provider: 'none', endpointUrl: '', apiKey: '' }, INITIAL_SYNC_API_CONFIG || {});
+        }
+      } else {
+        state.syncApiConfig = Object.assign({ provider: 'none', endpointUrl: '', apiKey: '' }, INITIAL_SYNC_API_CONFIG || {});
+      }
+
+      if (state.githubConfig && state.githubConfig.owner && state.githubConfig.repo) {
+        populateGithubForm(state.githubConfig);
+        fetchGithubRepoDocs(state.githubConfig, true);
+      }
+
+      if (state.currentUser && hasActiveSyncApi()) {
+        pullDocsFromSyncApi(true);
+      }
+    }
+
+    // ==================== GITHUB PUBLIC API SYNC ====================
+    async function fetchGithubRepoDocs(config, silent = false) {
+      const { owner, repo, branch = 'main', path = '' } = config;
+      const cleanPath = path.replace(/^\/+|\/+$/g, '');
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath ? cleanPath + '/' : ''}?ref=${encodeURIComponent(branch)}`;
+      const msgEl = document.getElementById('ghSyncMessage');
+
+      if (!silent && msgEl) {
+        msgEl.className = 'text-xs p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        msgEl.textContent = 'Đang kết nối tới GitHub API...';
+        msgEl.classList.remove('hidden');
+      }
+
+      try {
+        const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
+        if (!res.ok) {
+          throw new Error(res.status === 404
+            ? 'Không tìm thấy kho lưu trữ hoặc thư mục. Hãy kiểm tra lại tên tài khoản, repo (chế độ Public) và nhánh.'
+            : `GitHub API trả về lỗi (${res.status}).`);
+        }
+        const items = await res.json();
+        if (!Array.isArray(items)) {
+          throw new Error('Đường dẫn trỏ tới một tệp thay vì thư mục.');
+        }
+
+        const ignored = new Set(['index.html', '.gitignore', 'license', 'cname', '.nojekyll']);
+        const fileItems = items.filter((item) => item.type === 'file' && !ignored.has(item.name.toLowerCase()));
+
+        const mappedDocs = fileItems.map((item, idx) => {
+          const type = detectTypeFromFilename(item.name);
+          const cleanTitle = item.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+          return {
+            id: 'gh-' + idx + '-' + item.sha.slice(0, 8),
+            title: cleanTitle || item.name,
+            category: cleanPath ? cleanPath : 'GitHub Repo',
+            type,
+            author: owner,
+            date: new Date().toISOString().slice(0, 10),
+            size: formatBytes(item.size),
+            views: 0,
+            url: item.download_url || item.html_url,
+            htmlUrl: item.html_url,
+            fileName: item.name,
+            description: `Tệp đồng bộ trực tiếp từ kho GitHub ${owner}/${repo}${cleanPath ? '/' + cleanPath : ''}.`,
+            tags: ['github', type],
+            content: '',
+            fromGithub: true,
+          };
+        });
+
+        state.githubConfig = { owner, repo, branch, path: cleanPath };
+        state.isGithubSynced = true;
+        state.docs = mappedDocs;
+        safeSetStorage(STORAGE_KEY_GH, JSON.stringify(state.githubConfig));
+
+        updateSyncStatusUI();
+        renderAll();
+
+        if (!silent) {
+          msgEl.className = 'text-xs p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+          msgEl.textContent = `Đã kết nối thành công! Tìm thấy ${mappedDocs.length} tài liệu trong ${owner}/${repo}.`;
+          showToast(`Đã tải ${mappedDocs.length} tài liệu từ GitHub`, 'success');
+        }
+      } catch (err) {
+        if (!silent && msgEl) {
+          msgEl.className = 'text-xs p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+          msgEl.textContent = err.message || 'Không thể kết nối GitHub API.';
+        } else {
+          showToast('Không thể đồng bộ GitHub, đang dùng dữ liệu cục bộ.', 'error');
+        }
+      }
+    }
+
+    function disconnectGithub() {
+      state.githubConfig = null;
+      state.isGithubSynced = false;
+      safeRemoveStorage(STORAGE_KEY_GH);
+      const savedDocs = safeGetStorage(STORAGE_KEY_DOCS);
+      if (savedDocs) {
+        try {
+          state.docs = JSON.parse(savedDocs);
+        } catch (e) {
+          state.docs = INITIAL_DOCS.map((d) => ({ ...d }));
+        }
+      } else {
+        state.docs = INITIAL_DOCS.map((d) => ({ ...d }));
+      }
+      document.getElementById('ghSyncMessage').classList.add('hidden');
+      updateSyncStatusUI();
+      renderAll();
+      showToast('Đã ngắt kết nối GitHub và quay lại dữ liệu cục bộ.');
+    }
+
+    function populateGithubForm(cfg) {
+      if (!cfg) return;
+      document.getElementById('ghOwnerInput').value = cfg.owner || '';
+      document.getElementById('ghRepoInput').value = cfg.repo || '';
+      document.getElementById('ghBranchInput').value = cfg.branch || 'main';
+      document.getElementById('ghPathInput').value = cfg.path || '';
+    }
+
+    function hasActiveSyncApi() {
+      return Boolean(
+        state.syncApiConfig &&
+        state.syncApiConfig.provider &&
+        state.syncApiConfig.provider !== 'none' &&
+        state.syncApiConfig.endpointUrl &&
+        state.syncApiConfig.endpointUrl.trim()
+      );
+    }
+
+    function updateSyncStatusUI() {
+      const badge = document.getElementById('syncStatusBadge');
+      const refreshBtn = document.getElementById('refreshGithubBtn');
+      const disconnectBtn = document.getElementById('disconnectGithubBtn');
+      const syncNowBtn = document.getElementById('syncDocsNowBtn');
+
+      if (syncNowBtn) {
+        syncNowBtn.classList.toggle('hidden', !hasActiveSyncApi());
+      }
+
+      if (hasActiveSyncApi()) {
+        const provNames = {
+          'firebase-firestore': 'Firebase Firestore',
+          'firebase-rtdb': 'Firebase Realtime DB',
+          'supabase-table': 'Supabase Cloud',
+          'custom-json': 'REST API Cloud',
+        };
+        const label = provNames[state.syncApiConfig.provider] || 'Cloud API';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Đồng bộ trực tuyến: ${label}</span>`;
+        refreshBtn.classList.add('hidden');
+        disconnectBtn.classList.toggle('hidden', !state.isGithubSynced);
+      } else if (state.isGithubSynced && state.githubConfig) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-500"></span><span>Đang đồng bộ GitHub: ${escapeHtml(state.githubConfig.owner)}/${escapeHtml(state.githubConfig.repo)}</span>`;
+        refreshBtn.classList.remove('hidden');
+        disconnectBtn.classList.remove('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Chưa gắn API đồng bộ (Lưu trong trình duyệt)</span>';
+        refreshBtn.classList.add('hidden');
+        disconnectBtn.classList.add('hidden');
+      }
+    }
+
+    // ==================== FILTERING & RENDERING ====================
+    function getFilteredDocs() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.docs.filter((doc) => {
+        if (state.templateOnly && !doc.isTemplate) return false;
+        if (state.category !== 'Tất cả' && doc.category !== state.category) return false;
+        if (state.typeFilter !== 'all' && doc.type !== state.typeFilter) return false;
+        if (q) {
+          const hay = [
+            doc.title,
+            doc.description,
+            doc.author,
+            doc.category,
+            (doc.tags || []).join(' '),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list = list.slice().sort((a, b) => {
+        if (state.sort === 'views') return (b.views || 0) - (a.views || 0);
+        if (state.sort === 'title') return (a.title || '').localeCompare(b.title || '', 'vi');
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
+      return list;
+    }
+
+    function renderStats() {
+      const total = state.docs.length;
+      const cats = new Set(state.docs.map((d) => d.category).filter(Boolean)).size;
+      const views = state.docs.reduce((acc, d) => acc + (Number(d.views) || 0), 0);
+      document.getElementById('statTotalDocs').textContent = total;
+      document.getElementById('statCategories').textContent = cats;
+      document.getElementById('statTotalViews').textContent = views.toLocaleString('vi-VN');
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      const categories = ['Tất cả', ...Array.from(new Set(state.docs.map((d) => d.category).filter(Boolean)))];
+      if (!categories.includes(state.category)) {
+        state.category = 'Tất cả';
+      }
+
+      container.innerHTML = categories.map((cat) => {
+        const active = cat === state.category;
+        const count = cat === 'Tất cả'
+          ? state.docs.length
+          : state.docs.filter((d) => d.category === cat).length;
+        const cls = active
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800';
+        return `
+          <button type="button" data-category="${escapeHtml(cat)}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors ${cls}">
+            <span>${escapeHtml(cat)}</span>
+            <span class="text-[11px] opacity-80">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDocs() {
+      const container = document.getElementById('docsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const filterBar = document.getElementById('filterInfoBar');
+      const filterText = document.getElementById('filterInfoText');
+      const filtered = getFilteredDocs();
+
+      const hasFilter = state.search.trim() !== '' || state.category !== 'Tất cả' || state.typeFilter !== 'all' || state.templateOnly;
+      if (hasFilter) {
+        filterBar.classList.remove('hidden');
+        filterText.textContent = `Đang hiển thị ${filtered.length} / ${state.docs.length} tài liệu phù hợp.`;
+      } else {
+        filterBar.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      container.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      if (state.viewMode === 'grid') {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+        container.innerHTML = filtered.map((doc) => {
+          const meta = TYPE_META[doc.type] || TYPE_META.other;
+          const tagsHtml = (doc.tags || []).slice(0, 3).map((t) =>
+            `<span class="px-2 py-0.5 text-[11px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">#${escapeHtml(t)}</span>`
+          ).join('');
+          return `
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-3.5">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="w-10 h-10 rounded-xl ${meta.iconBg} flex items-center justify-center shrink-0">
+                    <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-end gap-1.5">
+                    ${doc.isTemplate ? '<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">Mẫu chung</span>' : ''}
+                    <span class="px-2 py-0.5 text-[11px] font-medium rounded-full border ${meta.badge}">${meta.label}</span>
+                    <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(doc.category)}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <button type="button" data-action="view" data-id="${escapeHtml(doc.id)}" class="text-left font-semibold text-sm sm:text-base text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2">
+                    ${escapeHtml(doc.title)}
+                  </button>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(doc.description || 'Chưa có mô tả.')}</p>
+                </div>
+
+                ${tagsHtml ? `<div class="flex flex-wrap gap-1">${tagsHtml}</div>` : ''}
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-2.5 min-w-0 truncate">
+                  <span class="truncate">${formatDate(doc.date)}</span>
+                  <span>•</span>
+                  <span class="shrink-0">${escapeHtml(doc.size || '—')}</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-action="view" data-id="${escapeHtml(doc.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 font-medium transition-colors">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    <span>Xem</span>
+                  </button>
+                  <button type="button" data-action="copy" data-id="${escapeHtml(doc.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Sao chép liên kết">
+                    <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        container.className = 'flex flex-col gap-2.5';
+        container.innerHTML = filtered.map((doc) => {
+          const meta = TYPE_META[doc.type] || TYPE_META.other;
+          return `
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl ${meta.iconBg} flex items-center justify-center shrink-0">
+                  <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-action="view" data-id="${escapeHtml(doc.id)}" class="text-left font-semibold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate max-w-full">
+                      ${escapeHtml(doc.title)}
+                    </button>
+                    ${doc.isTemplate ? '<span class="px-2 py-0.5 text-[10px] font-medium rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">Mẫu chung</span>' : ''}
+                    <span class="px-2 py-0.5 text-[10px] font-medium rounded-full border ${meta.badge}">${meta.label}</span>
+                    <span class="px-2 py-0.5 text-[10px] font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(doc.category)}</span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(doc.description || '')}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 dark:text-slate-400 shrink-0 pl-13 sm:pl-0">
+                <div class="flex items-center gap-2">
+                  <span>${formatDate(doc.date)}</span>
+                  <span>•</span>
+                  <span>${escapeHtml(doc.size || '—')}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="view" data-id="${escapeHtml(doc.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 font-medium">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    <span>Xem</span>
+                  </button>
+                  <button type="button" data-action="copy" data-id="${escapeHtml(doc.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" title="Sao chép liên kết">
+                    <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderStats();
+      renderCategoryPills();
+      renderDocs();
+    }
+
+    // ==================== VIEW MODAL ====================
+    function openViewModal(docId) {
+      const doc = state.docs.find((d) => d.id === docId);
+      if (!doc) return;
+
+      state.activeDocId = docId;
+      doc.views = (Number(doc.views) || 0) + 1;
+      saveLocalDocs();
+      renderStats();
+
+      const meta = TYPE_META[doc.type] || TYPE_META.other;
+      const iconWrap = document.getElementById('viewDocIconWrap');
+      iconWrap.className = `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${meta.iconBg}`;
+      iconWrap.innerHTML = `<i data-lucide="${meta.icon}" class="w-5 h-5"></i>`;
+
+      document.getElementById('viewDocTitle').textContent = doc.title;
+      document.getElementById('viewDocMeta').innerHTML = `
+        <span><strong>Danh mục:</strong> ${escapeHtml(doc.category)}</span>
+        <span>•</span>
+        <span><strong>Người đăng:</strong> ${escapeHtml(doc.author || 'Ẩn danh')}</span>
+        <span>•</span>
+        <span><strong>Ngày:</strong> ${formatDate(doc.date)}</span>
+        <span>•</span>
+        <span><strong>Dung lượng:</strong> ${escapeHtml(doc.size || '—')}</span>
+        <span>•</span>
+        <span><strong>Lượt xem:</strong> ${doc.views}</span>
+      `;
+
+      document.getElementById('viewDocDesc').textContent = doc.description || '';
+      document.getElementById('viewDocTags').innerHTML = (doc.tags || []).map((t) =>
+        `<span class="px-2.5 py-0.5 text-xs rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${escapeHtml(t)}</span>`
+      ).join('');
+
+      const previewArea = document.getElementById('viewDocPreviewArea');
+      if (doc.dataUrl && doc.mimeType && doc.mimeType.startsWith('image/')) {
+        previewArea.innerHTML = `<img src="${doc.dataUrl}" alt="${escapeHtml(doc.title)}" class="max-w-full h-auto rounded-lg mx-auto" />`;
+      } else if (doc.dataUrl && doc.mimeType === 'application/pdf') {
+        previewArea.innerHTML = `<iframe src="${doc.dataUrl}" title="${escapeHtml(doc.title)}" class="w-full h-96 rounded-lg border-0"></iframe>`;
+      } else if (doc.content && doc.content.trim()) {
+        previewArea.innerHTML = `<div class="markdown-body text-sm text-slate-700 dark:text-slate-200">${renderSimpleMarkdown(doc.content)}</div>`;
+      } else if (doc.url) {
+        previewArea.innerHTML = `
+          <div class="text-center py-6 space-y-2">
+            <p class="text-sm text-slate-600 dark:text-slate-300">Tài liệu này được lưu trữ tại đường dẫn bên ngoài:</p>
+            <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 break-all px-3">${escapeHtml(doc.url)}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Nhấn nút <strong>Mở / Tải xuống</strong> bên dưới để xem toàn bộ tệp.</p>
+          </div>
+        `;
+      } else {
+        previewArea.innerHTML = `<p class="text-sm text-slate-500 dark:text-slate-400 text-center py-6">Chưa có nội dung xem trước cho tài liệu này.</p>`;
+      }
+
+      const extBtn = document.getElementById('viewOpenExternalBtn');
+      const dlBtn = document.getElementById('viewDownloadLocalBtn');
+      const delBtn = document.getElementById('viewDeleteDocBtn');
+
+      if (doc.dataUrl) {
+        dlBtn.classList.remove('hidden');
+        extBtn.classList.add('hidden');
+      } else if (doc.url) {
+        extBtn.href = doc.url;
+        extBtn.classList.remove('hidden');
+        dlBtn.classList.add('hidden');
+      } else {
+        extBtn.classList.add('hidden');
+        dlBtn.classList.add('hidden');
+      }
+
+      delBtn.classList.toggle('hidden', Boolean(doc.fromGithub) || !isCurrentUserAdmin());
+      const copyContentBtn = document.getElementById('viewCopyContentBtn');
+      copyContentBtn.classList.toggle('hidden', !(doc.content && doc.content.trim()));
+
+      document.getElementById('viewModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeViewModal() {
+      document.getElementById('viewModal').classList.add('hidden');
+      state.activeDocId = null;
+    }
+
+    // ==================== ADD DOCUMENT MODAL ====================
+    function setAddMode(mode) {
+      state.addMode = mode;
+      const linkBtn = document.getElementById('addTabLinkBtn');
+      const fileBtn = document.getElementById('addTabFileBtn');
+      const fileSec = document.getElementById('fileUploadSection');
+
+      if (mode === 'file') {
+        fileBtn.className = 'py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all';
+        linkBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+        fileSec.classList.remove('hidden');
+      } else {
+        linkBtn.className = 'py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all';
+        fileBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+        fileSec.classList.add('hidden');
+      }
+    }
+
+    function openAddModal() {
+      if (!canCurrentUserAddDocs()) {
+        showToast('Bạn chỉ có quyền xem và tải mẫu. Liên hệ Admin để được cấp quyền đăng tài liệu.', 'error');
+        return;
+      }
+      document.getElementById('addDocForm').reset();
+      if (state.currentUser && state.currentUser.name) {
+        document.getElementById('docAuthorInput').value = state.currentUser.name;
+      }
+      state.uploadedFileMeta = null;
+      document.getElementById('fileDropLabel').textContent = 'Chọn tệp từ máy tính';
+      setAddMode('link');
+      document.getElementById('addModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+    }
+
+    function handleFileSelected(file) {
+      if (!file) return;
+      const type = detectTypeFromFilename(file.name);
+      const baseTitle = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+      document.getElementById('fileDropLabel').textContent = `Đã chọn: ${file.name} (${formatBytes(file.size)})`;
+
+      if (!document.getElementById('docTitleInput').value.trim()) {
+        document.getElementById('docTitleInput').value = baseTitle;
+      }
+      document.getElementById('docTypeInput').value = type;
+      document.getElementById('docSizeInput').value = formatBytes(file.size);
+
+      const maxEmbedBytes = 2 * 1024 * 1024;
+      if (file.size <= maxEmbedBytes) {
+        const reader = new FileReader();
+        if (type === 'md') {
+          reader.onload = () => {
+            const textContent = String(reader.result || '');
+            document.getElementById('docContentInput').value = textContent;
+            state.uploadedFileMeta = { fileName: file.name, mimeType: file.type || 'text/plain', dataUrl: null };
+          };
+          reader.readAsText(file);
+        } else {
+          reader.onload = () => {
+            state.uploadedFileMeta = { fileName: file.name, mimeType: file.type || 'application/octet-stream', dataUrl: reader.result };
+          };
+          reader.readAsDataURL(file);
+        }
+      } else {
+        state.uploadedFileMeta = { fileName: file.name, mimeType: file.type, dataUrl: null };
+        showToast('Tệp lớn hơn 2MB: hãy gắn thêm link tải (GitHub/Drive) để mọi người tải về.', 'info');
+      }
+    }
+
+    // ==================== GITHUB MODAL & EXPORT ====================
+    function setGithubTab(tab) {
+      const guideBtn = document.getElementById('ghTabGuideBtn');
+      const syncBtn = document.getElementById('ghTabSyncBtn');
+      const guidePanel = document.getElementById('ghGuidePanel');
+      const syncPanel = document.getElementById('ghSyncPanel');
+
+      if (tab === 'sync') {
+        syncBtn.className = 'py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all';
+        guideBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+        syncPanel.classList.remove('hidden');
+        guidePanel.classList.add('hidden');
+      } else {
+        guideBtn.className = 'py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all';
+        syncBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+        guidePanel.classList.remove('hidden');
+        syncPanel.classList.add('hidden');
+      }
+    }
+
+    function openGithubModal(defaultTab = 'guide') {
+      if (!isCurrentUserAdmin()) {
+        showToast('Chỉ Quản trị viên (Admin) mới có quyền cấu hình GitHub.', 'error');
+        return;
+      }
+      setGithubTab(defaultTab);
+      if (state.githubConfig) populateGithubForm(state.githubConfig);
+      updateSyncStatusUI();
+      document.getElementById('githubModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeGithubModal() {
+      document.getElementById('githubModal').classList.add('hidden');
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportStandaloneHtml() {
+      // Build a clean standalone HTML embedding current docs and GitHub config
+      const safeJson = (obj) => JSON.stringify(obj, null, 2).replace(/<\//g, '<\\/');
+      const safeUsersForExport = state.users.map((u) => ({ ...u }));
+      const replacement =
+        `/* __INITIAL_DATA_START__ */\n    const INITIAL_GITHUB_CONFIG = ${safeJson(state.githubConfig)};\n    const INITIAL_SYNC_API_CONFIG = ${safeJson(state.syncApiConfig)};\n    const INITIAL_USERS = ${safeJson(safeUsersForExport)};\n    const INITIAL_DOCS = ${safeJson(state.docs)};\n    /* __INITIAL_DATA_END__ */`;
+
+      const docClone = document.documentElement.cloneNode(true);
+      // Reset dynamic modal states and containers in exported HTML
+      ['viewModal', 'addModal', 'githubModal', 'authModal', 'syncApiModal', 'confirmModal', 'appShell'].forEach((id) => {
+        const el = docClone.querySelector('#' + id);
+        if (el) el.classList.add('hidden');
+      });
+      const gateEl = docClone.querySelector('#loginGateScreen');
+      if (gateEl) gateEl.classList.remove('hidden');
+      const toastEl = docClone.querySelector('#toastContainer');
+      if (toastEl) toastEl.innerHTML = '';
+
+      let html = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const markerRegex = /\/\* __INITIAL_DATA_START__ \*\/[\s\S]*?\/\* __INITIAL_DATA_END__ \*\//;
+      if (markerRegex.test(html)) {
+        html = html.replace(markerRegex, replacement);
+      }
+      triggerDownload('index.html', html, 'text/html;charset=utf-8');
+      showToast('Đã xuất tệp index.html sẵn sàng đưa lên GitHub!', 'success');
+    }
+
+    function exportJsonBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        githubConfig: state.githubConfig,
+        docs: state.docs,
+      };
+      triggerDownload('kho-tai-lieu-backup.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      showToast('Đã tải xuống bản sao lưu JSON!', 'success');
+    }
+
+    function importJsonBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const docs = Array.isArray(parsed) ? parsed : parsed.docs;
+          if (!Array.isArray(docs)) throw new Error('Định dạng JSON không hợp lệ.');
+          state.isGithubSynced = false;
+          state.docs = docs;
+          saveLocalDocs();
+          updateSyncStatusUI();
+          renderAll();
+          showToast(`Đã nhập ${docs.length} tài liệu từ tệp JSON!`, 'success');
+        } catch (e) {
+          showToast('Tệp JSON không đúng định dạng.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== AUTH, RBAC & USER CREATION (SOURCE API KEY) ====================
+    function isEmailConfiguredAdmin(email) {
+      const normalized = String(email || '').trim().toLowerCase();
+      const admins = Array.isArray(AUTH_API_CONFIG.adminEmails)
+        ? AUTH_API_CONFIG.adminEmails.map((e) => String(e || '').trim().toLowerCase())
+        : [];
+      return admins.includes(normalized);
+    }
+
+    function resolveUserRole(email, fallbackRole = 'Người xem') {
+      const normalized = String(email || '').trim().toLowerCase();
+      if (isEmailConfiguredAdmin(normalized)) return 'Quản trị viên';
+      const existing = state.users.find((u) => String(u.email || '').toLowerCase() === normalized);
+      if (existing && existing.role) return existing.role;
+      return fallbackRole;
+    }
+
+    function isCurrentUserAdmin() {
+      return Boolean(state.currentUser && state.currentUser.role === 'Quản trị viên');
+    }
+
+    function canCurrentUserAddDocs() {
+      return Boolean(state.currentUser && (state.currentUser.role === 'Quản trị viên' || state.currentUser.role === 'Thành viên'));
+    }
+
+    function saveUsersLocal() {
+      safeSetStorage(STORAGE_KEY_USERS, JSON.stringify(state.users));
+    }
+
+    function saveSessionLocal() {
+      if (state.currentUser) {
+        safeSetStorage(STORAGE_KEY_SESSION, JSON.stringify(state.currentUser));
+      } else {
+        safeRemoveStorage(STORAGE_KEY_SESSION);
+      }
+    }
+
+    function applyRolePermissionsUI() {
+      const admin = isCurrentUserAdmin();
+      const canAdd = canCurrentUserAddDocs();
+
+      const addBtn = document.getElementById('openAddModalBtn');
+      const emptyAddBtn = document.getElementById('emptyAddBtn');
+      const ghBtn = document.getElementById('openGithubModalBtn');
+      const footerAdmin = document.getElementById('footerAdminActions');
+      const adminTabs = document.getElementById('adminAuthTabsWrap');
+      const adminPanels = document.getElementById('adminAuthPanelsWrap');
+      const viewerNote = document.getElementById('viewerOnlyAccountNote');
+      const roleBadge = document.getElementById('roleStatusBadge');
+      const roleText = document.getElementById('roleStatusText');
+
+      if (addBtn) addBtn.classList.toggle('hidden', !canAdd);
+      if (emptyAddBtn) emptyAddBtn.classList.toggle('hidden', !canAdd);
+      const syncApiBtn = document.getElementById('openSyncApiModalBtn');
+      if (syncApiBtn) syncApiBtn.classList.toggle('hidden', !admin);
+      if (ghBtn) ghBtn.classList.toggle('hidden', !admin);
+      if (footerAdmin) footerAdmin.classList.toggle('hidden', !admin);
+      if (adminTabs) adminTabs.classList.toggle('hidden', !admin);
+      if (adminPanels) adminPanels.classList.toggle('hidden', !admin);
+      if (viewerNote) {
+        viewerNote.classList.toggle('hidden', admin);
+        const vr = document.getElementById('viewerNoteRole');
+        if (vr && state.currentUser) vr.textContent = state.currentUser.role || 'Người xem';
+      }
+
+      if (roleBadge && roleText && state.currentUser) {
+        const r = state.currentUser.role || 'Người xem';
+        if (r === 'Quản trị viên') {
+          roleText.textContent = 'Quyền: Quản trị viên (Toàn quyền)';
+          roleBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60';
+        } else if (r === 'Thành viên') {
+          roleText.textContent = 'Quyền: Thành viên (Xem, tải & Đăng tài liệu)';
+          roleBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60';
+        } else {
+          roleText.textContent = 'Quyền: Người xem (Chỉ xem & tải mẫu)';
+          roleBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+        }
+      }
+    }
+
+    function updateAuthUI() {
+      const headerLabel = document.getElementById('authHeaderLabel');
+      const hintEl = document.getElementById('authActiveProviderHint');
+      const loggedBar = document.getElementById('loggedInUserBar');
+      const loginGate = document.getElementById('loginGateScreen');
+      const appShell = document.getElementById('appShell');
+
+      if (state.currentUser) {
+        state.currentUser.role = resolveUserRole(state.currentUser.email, state.currentUser.role || 'Người xem');
+      }
+
+      const isLoggedIn = Boolean(state.currentUser);
+      if (loginGate && appShell) {
+        loginGate.classList.toggle('hidden', isLoggedIn);
+        appShell.classList.toggle('hidden', !isLoggedIn);
+      }
+
+      if (state.currentUser) {
+        headerLabel.textContent = state.currentUser.name || state.currentUser.email;
+        loggedBar.classList.remove('hidden');
+        document.getElementById('loggedInAvatar').textContent = (state.currentUser.name || state.currentUser.email || 'U').slice(0, 1).toUpperCase();
+        document.getElementById('loggedInName').textContent = state.currentUser.name || state.currentUser.email;
+        document.getElementById('loggedInMeta').textContent = `${state.currentUser.email} • ${state.currentUser.role || 'Người xem'}`;
+      } else {
+        headerLabel.textContent = 'Tài khoản';
+        loggedBar.classList.add('hidden');
+      }
+
+      if (hintEl) {
+        hintEl.textContent = AUTH_API_CONFIG.provider === 'supabase' ? 'API: Supabase Auth' : 'API: Firebase Auth';
+      }
+
+      applyRolePermissionsUI();
+      document.getElementById('userCountBadge').textContent = state.users.length;
+      renderUsersList();
+      lucide.createIcons();
+    }
+
+    function renderUsersList() {
+      const container = document.getElementById('usersListContainer');
+      if (!container) return;
+      if (state.users.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400 text-center py-6">Chưa có tài khoản nào được tạo.</p>';
+        return;
+      }
+      const admin = isCurrentUserAdmin();
+      container.innerHTML = state.users.map((u) => {
+        const isCurrent = state.currentUser && state.currentUser.email === u.email;
+        const srcLabel = u.source === 'supabase' ? 'Supabase' : 'Firebase';
+        const isFixedAdmin = isEmailConfiguredAdmin(u.email);
+        const roleSelectHtml = admin && !isFixedAdmin
+          ? `<select data-role-user="${escapeHtml(u.id)}" aria-label="Cấp quyền cho ${escapeHtml(u.name || u.email)}" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="Người xem" ${u.role === 'Người xem' ? 'selected' : ''}>Người xem</option>
+              <option value="Thành viên" ${u.role === 'Thành viên' ? 'selected' : ''}>Thành viên</option>
+              <option value="Quản trị viên" ${u.role === 'Quản trị viên' ? 'selected' : ''}>Quản trị viên</option>
+            </select>`
+          : `<span class="px-2 py-1 text-[11px] font-medium rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">${escapeHtml(u.role || 'Người xem')}</span>`;
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold text-xs flex items-center justify-center shrink-0">
+                ${escapeHtml((u.name || u.email || 'U').slice(0, 1).toUpperCase())}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(u.name || 'Người dùng')}</span>
+                  ${isCurrent ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-medium">Bạn</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(u.email)} • ${srcLabel}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${roleSelectHtml}
+              ${admin && !isFixedAdmin ? `<button type="button" data-delete-user="${escapeHtml(u.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors" title="Xóa khỏi danh sách"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function setAuthTab(tab) {
+      const tabs = [
+        ['account', 'authTabAccountBtn', 'authAccountPanel'],
+        ['list', 'authTabListBtn', 'authListPanel'],
+      ];
+      tabs.forEach(([key, btnId, panelId]) => {
+        const active = key === tab;
+        document.getElementById(btnId).className = active
+          ? 'py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all'
+          : 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+        document.getElementById(panelId).classList.toggle('hidden', !active);
+      });
+    }
+
+    function setAuthFormMode(mode) {
+      state.authFormMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('authModeRegisterBtn').className = isReg
+        ? 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+      document.getElementById('authModeLoginBtn').className = !isReg
+        ? 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authRoleWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authSubmitLabel').textContent = isReg ? 'Tạo tài khoản User' : 'Đăng nhập';
+      document.getElementById('authFormMessage').classList.add('hidden');
+    }
+
+    function openAuthModal(defaultTab = 'account') {
+      setAuthTab(isCurrentUserAdmin() ? defaultTab : 'account');
+      setAuthFormMode('register');
+      document.getElementById('authFormMessage').classList.add('hidden');
+      updateAuthUI();
+      document.getElementById('authModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function showInlineMsg(elId, text, type) {
+      const el = document.getElementById(elId);
+      el.className = type === 'error'
+        ? 'text-xs p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+        : type === 'success'
+        ? 'text-xs p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+        : 'text-xs p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      el.textContent = text;
+      el.classList.remove('hidden');
+    }
+
+    function setGateFormMode(mode) {
+      state.gateFormMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('gateTabLoginBtn').className = !isReg
+        ? 'py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all'
+        : 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+      document.getElementById('gateTabRegisterBtn').className = isReg
+        ? 'py-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all'
+        : 'py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+      document.getElementById('gateNameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('gateRoleNotice').classList.toggle('hidden', !isReg);
+      document.getElementById('gateSubmitLabel').textContent = isReg ? 'Tạo tài khoản (Chỉ xem & tải mẫu)' : 'Đăng nhập vào kho tài liệu';
+      document.getElementById('gateFormMessage').classList.add('hidden');
+    }
+
+    async function handleGateAuthSubmit(e) {
+      e.preventDefault();
+      // Public self-registration ALWAYS creates a 'Người xem' (view & download only) account
+      await runAuthFlow({
+        mode: state.gateFormMode,
+        email: document.getElementById('gateEmailInput').value.trim().toLowerCase(),
+        password: document.getElementById('gatePasswordInput').value,
+        name: document.getElementById('gateNameInput').value.trim(),
+        requestedRole: 'Người xem',
+        switchSession: true,
+        msgElId: 'gateFormMessage',
+        formEl: document.getElementById('gateAuthForm'),
+      });
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!isCurrentUserAdmin()) {
+        showInlineMsg('authFormMessage', 'Chỉ Quản trị viên mới có quyền tạo hoặc cấp quyền User.', 'error');
+        return;
+      }
+      await runAuthFlow({
+        mode: state.authFormMode,
+        email: document.getElementById('authEmailInput').value.trim().toLowerCase(),
+        password: document.getElementById('authPasswordInput').value,
+        name: document.getElementById('authNameInput').value.trim(),
+        requestedRole: document.getElementById('authRoleInput').value,
+        switchSession: state.authFormMode === 'login',
+        msgElId: 'authFormMessage',
+        formEl: document.getElementById('authUserForm'),
+      });
+    }
+
+    async function runAuthFlow({ mode, email, password, name, requestedRole, switchSession, msgElId, formEl }) {
+      if (!email || password.length < 6) {
+        showInlineMsg(msgElId, 'Vui lòng nhập email hợp lệ và mật khẩu từ 6 ký tự trở lên.', 'error');
+        return;
+      }
+      if (mode === 'register' && !name) {
+        showInlineMsg(msgElId, 'Vui lòng nhập họ và tên cho tài khoản mới.', 'error');
+        return;
+      }
+
+      const prov = (AUTH_API_CONFIG.provider || 'firebase').toLowerCase();
+      const apiKey = (AUTH_API_CONFIG.apiKey || '').trim();
+      const projectUrl = (AUTH_API_CONFIG.projectUrl || '').trim().replace(/\/+$/, '');
+
+      if (!apiKey || apiKey === 'NHAP_API_KEY_CUA_BAN_TAI_DAY') {
+        showInlineMsg(msgElId, 'Chưa cấu hình API Key trong mã nguồn. Hãy mở file index.html và điền API Key vào biến AUTH_API_CONFIG.', 'error');
+        return;
+      }
+
+      // Firebase Auth REST API
+      if (prov === 'firebase') {
+        showInlineMsg(msgElId, 'Đang kết nối Firebase Auth...', 'info');
+        try {
+          const endpoint = mode === 'register'
+            ? `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(apiKey)}`
+            : `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, returnSecureToken: true }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            const errCode = (data.error && data.error.message) || 'Lỗi xác thực Firebase';
+            throw new Error(errCode);
+          }
+
+          if (mode === 'register' && data.idToken && name) {
+            try {
+              await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${encodeURIComponent(apiKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idToken: data.idToken, displayName: name, returnSecureToken: false }),
+              });
+            } catch (_e) { /* optional displayName update */ }
+          }
+
+          const displayName = data.displayName || name || email.split('@')[0];
+          const finalRole = resolveUserRole(email, mode === 'register' ? requestedRole : 'Người xem');
+          const userRecord = {
+            id: data.localId || ('fb-' + Date.now()),
+            name: displayName,
+            email,
+            role: finalRole,
+            source: 'firebase',
+            idToken: data.idToken || '',
+            createdAt: new Date().toISOString().slice(0, 10),
+          };
+          const idx = state.users.findIndex((u) => u.email === email);
+          if (idx === -1) {
+            state.users.unshift(userRecord);
+          } else {
+            state.users[idx] = { ...state.users[idx], name: displayName, role: finalRole };
+          }
+          saveUsersLocal();
+          if (switchSession) {
+            state.currentUser = userRecord;
+            saveSessionLocal();
+            if (hasActiveSyncApi()) pullDocsFromSyncApi(true);
+          }
+          updateAuthUI();
+          if (formEl) formEl.reset();
+          showInlineMsg(msgElId, mode === 'register' ? `Đã tạo User "${displayName}" (Quyền: ${finalRole}) thành công!` : `Đăng nhập thành công với ${email}.`, 'success');
+          showToast(mode === 'register' ? `Đã tạo User (${finalRole})!` : 'Đăng nhập thành công!', 'success');
+        } catch (err) {
+          showInlineMsg(msgElId, `Lỗi xác thực Firebase: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      // Supabase Auth REST API
+      if (prov === 'supabase') {
+        if (!projectUrl) {
+          showInlineMsg(msgElId, 'Chưa cấu hình projectUrl cho Supabase trong biến AUTH_API_CONFIG.', 'error');
+          return;
+        }
+        showInlineMsg(msgElId, 'Đang kết nối Supabase Auth...', 'info');
+        try {
+          const endpoint = mode === 'register'
+            ? `${projectUrl}/auth/v1/signup`
+            : `${projectUrl}/auth/v1/token?grant_type=password`;
+          const finalRoleOnSignUp = isEmailConfiguredAdmin(email) ? 'Quản trị viên' : requestedRole;
+          const payload = mode === 'register'
+            ? { email, password, data: { full_name: name, role: finalRoleOnSignUp } }
+            : { email, password };
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: apiKey,
+              Authorization: `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.msg || data.error_description || data.message || 'Lỗi xác thực Supabase');
+          }
+          const supaUser = data.user || data;
+          const displayName = (supaUser.user_metadata && supaUser.user_metadata.full_name) || name || email.split('@')[0];
+          const metaRole = (supaUser.user_metadata && supaUser.user_metadata.role) || 'Người xem';
+          const finalRole = resolveUserRole(email, mode === 'register' ? finalRoleOnSignUp : metaRole);
+          const userRecord = {
+            id: supaUser.id || ('sb-' + Date.now()),
+            name: displayName,
+            email,
+            role: finalRole,
+            source: 'supabase',
+            idToken: data.access_token || '',
+            createdAt: new Date().toISOString().slice(0, 10),
+          };
+          const idx = state.users.findIndex((u) => u.email === email);
+          if (idx === -1) {
+            state.users.unshift(userRecord);
+          } else {
+            state.users[idx] = { ...state.users[idx], name: displayName, role: finalRole };
+          }
+          saveUsersLocal();
+          if (switchSession) {
+            state.currentUser = userRecord;
+            saveSessionLocal();
+            if (hasActiveSyncApi()) pullDocsFromSyncApi(true);
+          }
+          updateAuthUI();
+          if (formEl) formEl.reset();
+          showInlineMsg(msgElId, mode === 'register' ? `Đã tạo User "${displayName}" (Quyền: ${finalRole}) thành công!` : `Đăng nhập thành công với ${email}.`, 'success');
+          showToast(mode === 'register' ? `Đã tạo User (${finalRole})!` : 'Đăng nhập thành công!', 'success');
+        } catch (err) {
+          showInlineMsg(msgElId, `Lỗi xác thực Supabase: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      showInlineMsg(msgElId, 'Provider trong AUTH_API_CONFIG không hợp lệ (chỉ hỗ trợ "firebase" hoặc "supabase").', 'error');
+    }
+
+    // ==================== CLOUD DOCS SYNC API (SHARED FOR ALL USERS) ====================
+    function saveSyncApiConfigLocal() {
+      safeSetStorage(STORAGE_KEY_SYNC, JSON.stringify(state.syncApiConfig));
+    }
+
+    function updateSyncProviderFields() {
+      const prov = document.getElementById('syncProviderSelect').value;
+      const wrap = document.getElementById('syncFieldsWrap');
+      const pushBtn = document.getElementById('pushDocsToApiBtn');
+      const guideEl = document.getElementById('syncProviderGuideText');
+      const epInput = document.getElementById('syncEndpointInput');
+      const epLabel = document.getElementById('syncEndpointLabel');
+
+      if (prov === 'none') {
+        wrap.classList.add('hidden');
+        pushBtn.classList.add('hidden');
+      } else {
+        wrap.classList.remove('hidden');
+        pushBtn.classList.remove('hidden');
+        if (prov === 'firebase-firestore') {
+          epLabel.innerHTML = 'Firebase Project ID (hoặc Firestore URL) <span class="text-rose-500">*</span>';
+          epInput.placeholder = 'VD: key-wed-tai-lieu';
+          guideEl.textContent = 'Vào Firebase Console → Databases & Storage → Cloud Firestore → Create database → đặt Rules: allow read, write: if request.auth != null;. Chỉ cần điền đúng Project ID vào ô trên (để trống ô API Key).';
+        } else if (prov === 'firebase-rtdb') {
+          epLabel.innerHTML = 'API Endpoint URL <span class="text-rose-500">*</span>';
+          epInput.placeholder = 'https://your-project-default-rtdb.firebaseio.com/shared_docs.json';
+          guideEl.textContent = 'Vào Firebase Console → Realtime Database → Tạo cơ sở dữ liệu → sao chép URL và thêm "/shared_docs.json" ở cuối. Bật quyền đọc/ghi cho người đã đăng nhập (auth != null).';
+        } else if (prov === 'supabase-table') {
+          epLabel.innerHTML = 'API Endpoint URL <span class="text-rose-500">*</span>';
+          epInput.placeholder = 'https://xxxx.supabase.co/rest/v1/documents';
+          guideEl.textContent = 'Tạo bảng "documents" trên Supabase (cột id, title, category, type, author, date, size, views, url, description, tags, content, isTemplate), sau đó dán REST URL và Anon Key.';
+        } else {
+          epLabel.innerHTML = 'API Endpoint URL <span class="text-rose-500">*</span>';
+          epInput.placeholder = 'https://api.jsonbin.io/v3/b/<BIN_ID>';
+          guideEl.textContent = 'Dán URL JSON API hỗ trợ GET/PUT (như JSONBin.io) cùng API Key (nếu có). Dữ liệu trả về dạng mảng tài liệu hoặc { "docs": [...] }.';
+        }
+      }
+    }
+
+    function openSyncApiModal() {
+      if (!isCurrentUserAdmin()) {
+        showToast('Chỉ Quản trị viên (Admin) mới có quyền cấu hình API đồng bộ.', 'error');
+        return;
+      }
+      document.getElementById('syncProviderSelect').value = state.syncApiConfig.provider || 'none';
+      document.getElementById('syncEndpointInput').value = state.syncApiConfig.endpointUrl || '';
+      document.getElementById('syncApiKeyInput').value = state.syncApiConfig.apiKey || '';
+      document.getElementById('syncApiMessage').classList.add('hidden');
+      updateSyncProviderFields();
+      document.getElementById('syncApiModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSyncApiModal() {
+      document.getElementById('syncApiModal').classList.add('hidden');
+    }
+
+    function buildSyncRequest(method, bodyObj = null) {
+      const prov = state.syncApiConfig.provider;
+      let url = (state.syncApiConfig.endpointUrl || '').trim();
+      const apiKey = (state.syncApiConfig.apiKey || '').trim();
+      const headers = { 'Content-Type': 'application/json' };
+
+      if (prov === 'firebase-firestore') {
+        if (!/^https?:\/\//i.test(url)) {
+          url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(url)}/databases/(default)/documents/shared_hub/docs`;
+        }
+        const token = state.currentUser && state.currentUser.idToken;
+        if (token) {
+          headers.Authorization = `Bearer ${token}`;
+        }
+      } else if (prov === 'firebase-rtdb') {
+        if (!url.endsWith('.json')) {
+          url = url.replace(/\/+$/, '') + '.json';
+        }
+        const token = (state.currentUser && state.currentUser.idToken) || apiKey;
+        if (token) {
+          url += (url.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(token);
+        }
+      } else if (prov === 'supabase-table') {
+        if (apiKey) {
+          headers.apikey = apiKey;
+          headers.Authorization = `Bearer ${(state.currentUser && state.currentUser.idToken) || apiKey}`;
+        }
+        if (method === 'GET') {
+          url += (url.includes('?') ? '&' : '?') + 'select=*';
+        } else if (method === 'POST') {
+          headers.Prefer = 'resolution=merge-duplicates';
+        }
+      } else if (prov === 'custom-json') {
+        if (apiKey) {
+          if (url.includes('jsonbin.io')) {
+            headers['X-Master-Key'] = apiKey;
+          } else {
+            headers.Authorization = `Bearer ${apiKey}`;
+          }
+        }
+      }
+
+      const opts = { method, headers };
+      if (bodyObj !== null) opts.body = JSON.stringify(bodyObj);
+      return { url, opts };
+    }
+
+    async function pullDocsFromSyncApi(silent = false) {
+      if (!hasActiveSyncApi()) return;
+      if (!silent) showInlineMsg('syncApiMessage', 'Đang tải danh sách tài liệu từ Cloud API...', 'info');
+      try {
+        const { url, opts } = buildSyncRequest('GET');
+        const res = await fetch(url, opts);
+        if (res.status === 404 && state.syncApiConfig.provider === 'firebase-firestore') {
+          if (!silent) {
+            showInlineMsg('syncApiMessage', 'Kết nối Firestore thành công! Chưa có dữ liệu trên Cloud — hãy bấm "Đẩy tài liệu lên Cloud" để khởi tạo.', 'info');
+          }
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        let incoming = null;
+        if (data && data.fields && data.fields.payload && typeof data.fields.payload.stringValue === 'string') {
+          try {
+            const parsedFs = JSON.parse(data.fields.payload.stringValue);
+            if (Array.isArray(parsedFs)) incoming = parsedFs;
+          } catch (_e) { /* invalid json */ }
+        } else if (Array.isArray(data)) {
+          incoming = data;
+        } else if (data && Array.isArray(data.docs)) {
+          incoming = data.docs;
+        } else if (data && data.record && Array.isArray(data.record.docs)) {
+          incoming = data.record.docs;
+        } else if (data && data.record && Array.isArray(data.record)) {
+          incoming = data.record;
+        } else if (data && typeof data === 'object' && Object.keys(data).length > 0 && !data.record) {
+          const vals = Object.values(data).filter((v) => v && typeof v === 'object' && v.title);
+          if (vals.length > 0) incoming = vals;
+        }
+
+        if (incoming) {
+          state.docs = incoming;
+          state.isCloudSynced = true;
+          saveLocalDocs();
+          updateSyncStatusUI();
+          renderAll();
+          if (!silent) {
+            showInlineMsg('syncApiMessage', `Đồng bộ thành công! Đã tải ${incoming.length} tài liệu dùng chung.`, 'success');
+          }
+          showToast(`Đã đồng bộ ${incoming.length} tài liệu mới nhất!`, 'success');
+        } else {
+          if (!silent) {
+            showInlineMsg('syncApiMessage', 'Kết nối thành công nhưng Cloud chưa có tài liệu. Bạn có thể bấm "Đẩy tài liệu lên Cloud" để khởi tạo.', 'info');
+          }
+        }
+      } catch (err) {
+        if (!silent) {
+          showInlineMsg('syncApiMessage', `Không thể tải tài liệu từ API: ${err.message}`, 'error');
+        } else {
+          showToast('Không thể đồng bộ tài liệu từ Cloud API.', 'error');
+        }
+      }
+    }
+
+    async function pushDocsToSyncApi(silent = false) {
+      if (!hasActiveSyncApi()) return;
+      if (!silent) showInlineMsg('syncApiMessage', 'Đang đẩy tài liệu lên Cloud API...', 'info');
+      try {
+        const prov = state.syncApiConfig.provider;
+        const method = prov === 'firebase-firestore' ? 'PATCH' : prov === 'supabase-table' ? 'POST' : 'PUT';
+        const payload = prov === 'firebase-firestore'
+          ? {
+              fields: {
+                payload: { stringValue: JSON.stringify(state.docs) },
+                updatedAt: { stringValue: new Date().toISOString() },
+              },
+            }
+          : prov === 'custom-json'
+          ? { updatedAt: new Date().toISOString(), docs: state.docs }
+          : state.docs;
+        const { url, opts } = buildSyncRequest(method, payload);
+        const res = await fetch(url, opts);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.isCloudSynced = true;
+        updateSyncStatusUI();
+        if (!silent) {
+          showInlineMsg('syncApiMessage', `Đã đẩy ${state.docs.length} tài liệu lên Cloud cho tất cả mọi người!`, 'success');
+        }
+        showToast('Đã đồng bộ tài liệu lên Cloud cho mọi người!', 'success');
+      } catch (err) {
+        if (!silent) {
+          showInlineMsg('syncApiMessage', `Không thể đẩy tài liệu lên API: ${err.message}`, 'error');
+        } else {
+          showToast('Đã lưu cục bộ, nhưng đẩy lên Cloud API bị lỗi.', 'error');
+        }
+      }
+    }
+
+    // ==================== EVENT WIRING ====================
+    function setupEvents() {
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+      // Search sync (desktop + mobile)
+      const sDesktop = document.getElementById('searchInputDesktop');
+      const sMobile = document.getElementById('searchInputMobile');
+      const clearD = document.getElementById('clearSearchDesktop');
+      const clearM = document.getElementById('clearSearchMobile');
+
+      const handleSearchChange = (val) => {
+        state.search = val;
+        sDesktop.value = val;
+        sMobile.value = val;
+        clearD.classList.toggle('hidden', !val);
+        clearM.classList.toggle('hidden', !val);
+        renderDocs();
+      };
+
+      sDesktop.addEventListener('input', (e) => handleSearchChange(e.target.value));
+      sMobile.addEventListener('input', (e) => handleSearchChange(e.target.value));
+      clearD.addEventListener('click', () => handleSearchChange(''));
+      clearM.addEventListener('click', () => handleSearchChange(''));
+
+      // Category pills delegation
+      document.getElementById('categoryPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-category]');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-category');
+        renderCategoryPills();
+        renderDocs();
+      });
+
+      // Filters & Sort
+      document.getElementById('typeFilterSelect').addEventListener('change', (e) => {
+        state.typeFilter = e.target.value;
+        renderDocs();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderDocs();
+      });
+
+      const updateTemplateToggleUI = () => {
+        const btn = document.getElementById('templateOnlyToggleBtn');
+        btn.className = state.templateOnly
+          ? 'inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 shadow-sm transition-colors'
+          : 'inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
+      };
+
+      document.getElementById('templateOnlyToggleBtn').addEventListener('click', () => {
+        state.templateOnly = !state.templateOnly;
+        updateTemplateToggleUI();
+        renderDocs();
+      });
+
+      const resetAllFilters = () => {
+        state.category = 'Tất cả';
+        state.typeFilter = 'all';
+        state.templateOnly = false;
+        updateTemplateToggleUI();
+        document.getElementById('typeFilterSelect').value = 'all';
+        handleSearchChange('');
+        renderCategoryPills();
+        renderDocs();
+      };
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // View mode toggle
+      const gridBtn = document.getElementById('viewGridBtn');
+      const listBtn = document.getElementById('viewListBtn');
+      const updateViewButtons = () => {
+        const isGrid = state.viewMode === 'grid';
+        gridBtn.className = isGrid
+          ? 'p-1.5 rounded-lg text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 dark:text-indigo-400 transition-colors'
+          : 'p-1.5 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors';
+        listBtn.className = !isGrid
+          ? 'p-1.5 rounded-lg text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 dark:text-indigo-400 transition-colors'
+          : 'p-1.5 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors';
+      };
+      gridBtn.addEventListener('click', () => { state.viewMode = 'grid'; updateViewButtons(); renderDocs(); });
+      listBtn.addEventListener('click', () => { state.viewMode = 'list'; updateViewButtons(); renderDocs(); });
+
+      // Docs container delegation
+      document.getElementById('docsContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const doc = state.docs.find((d) => d.id === id);
+        if (!doc) return;
+
+        if (action === 'view') {
+          openViewModal(id);
+        } else if (action === 'copy') {
+          const shareLink = doc.url || `${window.location.href.split('#')[0]}#doc=${encodeURIComponent(doc.id)}`;
+          copyTextToClipboard(shareLink);
+        }
+      });
+
+      // View Modal actions
+      document.getElementById('closeViewModalBtn').addEventListener('click', closeViewModal);
+      document.getElementById('viewModal').addEventListener('click', (e) => {
+        if (e.target.id === 'viewModal') closeViewModal();
+      });
+
+      document.getElementById('viewCopyLinkBtn').addEventListener('click', () => {
+        const doc = state.docs.find((d) => d.id === state.activeDocId);
+        if (!doc) return;
+        const shareLink = doc.url || `${window.location.href.split('#')[0]}#doc=${encodeURIComponent(doc.id)}`;
+        copyTextToClipboard(shareLink);
+      });
+
+      document.getElementById('viewDownloadLocalBtn').addEventListener('click', () => {
+        const doc = state.docs.find((d) => d.id === state.activeDocId);
+        if (!doc || !doc.dataUrl) return;
+        const a = document.createElement('a');
+        a.href = doc.dataUrl;
+        a.download = doc.fileName || (doc.title + '.' + (doc.type || 'bin'));
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      document.getElementById('viewDeleteDocBtn').addEventListener('click', () => {
+        const doc = state.docs.find((d) => d.id === state.activeDocId);
+        if (!doc) return;
+        state.pendingDeleteId = doc.id;
+        document.getElementById('confirmDeleteText').textContent = `Tài liệu "${doc.title}" sẽ bị xóa khỏi danh sách hiện tại.`;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      });
+
+      // Confirm Delete Modal
+      document.getElementById('cancelConfirmBtn').addEventListener('click', () => {
+        state.pendingDeleteId = null;
+        document.getElementById('confirmModal').classList.add('hidden');
+      });
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        if (state.pendingDeleteId) {
+          state.docs = state.docs.filter((d) => d.id !== state.pendingDeleteId);
+          saveLocalDocs();
+          state.pendingDeleteId = null;
+          document.getElementById('confirmModal').classList.add('hidden');
+          closeViewModal();
+          renderAll();
+          showToast('Đã xóa tài liệu.');
+          if (hasActiveSyncApi()) pushDocsToSyncApi(true);
+        }
+      });
+
+      // Add Modal
+      document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
+      document.getElementById('emptyAddBtn').addEventListener('click', openAddModal);
+      document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('addModal').addEventListener('click', (e) => {
+        if (e.target.id === 'addModal') closeAddModal();
+      });
+      document.getElementById('addTabLinkBtn').addEventListener('click', () => setAddMode('link'));
+      document.getElementById('addTabFileBtn').addEventListener('click', () => setAddMode('file'));
+      document.getElementById('docFileInput').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleFileSelected(e.target.files[0]);
+      });
+
+      document.getElementById('addDocForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('docTitleInput').value.trim();
+        if (!title) return;
+
+        const tagsRaw = document.getElementById('docTagsInput').value;
+        const tags = tagsRaw.split(',').map((t) => t.trim()).filter(Boolean);
+
+        const newDoc = {
+          id: 'doc-' + Date.now(),
+          title,
+          category: document.getElementById('docCategoryInput').value,
+          type: document.getElementById('docTypeInput').value,
+          author: document.getElementById('docAuthorInput').value.trim() || 'Người đóng góp',
+          date: new Date().toISOString().slice(0, 10),
+          size: document.getElementById('docSizeInput').value.trim() || '—',
+          views: 0,
+          url: document.getElementById('docUrlInput').value.trim(),
+          description: document.getElementById('docDescInput').value.trim(),
+          tags,
+          isTemplate: document.getElementById('docIsTemplateInput').checked,
+          content: document.getElementById('docContentInput').value.trim(),
+          fileName: state.uploadedFileMeta ? state.uploadedFileMeta.fileName : '',
+          mimeType: state.uploadedFileMeta ? state.uploadedFileMeta.mimeType : '',
+          dataUrl: state.uploadedFileMeta ? state.uploadedFileMeta.dataUrl : '',
+        };
+
+        if (state.isGithubSynced) {
+          state.isGithubSynced = false;
+          updateSyncStatusUI();
+        }
+        state.docs.unshift(newDoc);
+        saveLocalDocs();
+        closeAddModal();
+        renderAll();
+        showToast('Đã thêm tài liệu mới vào kho!', 'success');
+        if (hasActiveSyncApi()) pushDocsToSyncApi(true);
+      });
+
+      // GitHub Modal
+      document.getElementById('openGithubModalBtn').addEventListener('click', () => openGithubModal('guide'));
+      document.getElementById('footerGuideBtn').addEventListener('click', () => openGithubModal('guide'));
+      document.getElementById('footerExportHtmlBtn').addEventListener('click', exportStandaloneHtml);
+      document.getElementById('closeGithubModalBtn').addEventListener('click', closeGithubModal);
+      document.getElementById('githubModal').addEventListener('click', (e) => {
+        if (e.target.id === 'githubModal') closeGithubModal();
+      });
+      document.getElementById('ghTabGuideBtn').addEventListener('click', () => setGithubTab('guide'));
+      document.getElementById('ghTabSyncBtn').addEventListener('click', () => setGithubTab('sync'));
+      document.getElementById('exportHtmlBtn').addEventListener('click', exportStandaloneHtml);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJsonBackup);
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          importJsonBackup(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('githubSyncForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const owner = document.getElementById('ghOwnerInput').value.trim();
+        const repo = document.getElementById('ghRepoInput').value.trim();
+        const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+        const path = document.getElementById('ghPathInput').value.trim();
+        if (!owner || !repo) return;
+        fetchGithubRepoDocs({ owner, repo, branch, path }, false);
+      });
+
+      document.getElementById('refreshGithubBtn').addEventListener('click', () => {
+        if (state.githubConfig) fetchGithubRepoDocs(state.githubConfig, false);
+      });
+
+      document.getElementById('disconnectGithubBtn').addEventListener('click', disconnectGithub);
+
+      // Copy template markdown content button
+      document.getElementById('viewCopyContentBtn').addEventListener('click', () => {
+        const doc = state.docs.find((d) => d.id === state.activeDocId);
+        if (!doc || !doc.content) return;
+        copyTextToClipboard(doc.content);
+        showToast('Đã sao chép toàn bộ nội dung mẫu tài liệu!', 'success');
+      });
+
+      // Login Gate wiring
+      document.getElementById('gateThemeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('gateTabLoginBtn').addEventListener('click', () => setGateFormMode('login'));
+      document.getElementById('gateTabRegisterBtn').addEventListener('click', () => setGateFormMode('register'));
+      document.getElementById('gateAuthForm').addEventListener('submit', handleGateAuthSubmit);
+
+      // Auth modal wiring
+      document.getElementById('openAuthModalBtn').addEventListener('click', () => openAuthModal('account'));
+      document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+      document.getElementById('authModal').addEventListener('click', (e) => {
+        if (e.target.id === 'authModal') closeAuthModal();
+      });
+      document.getElementById('authTabAccountBtn').addEventListener('click', () => setAuthTab('account'));
+      document.getElementById('authTabListBtn').addEventListener('click', () => setAuthTab('list'));
+      document.getElementById('authModeRegisterBtn').addEventListener('click', () => setAuthFormMode('register'));
+      document.getElementById('authModeLoginBtn').addEventListener('click', () => setAuthFormMode('login'));
+      document.getElementById('quickAddUserBtn').addEventListener('click', () => {
+        setAuthTab('account');
+        setAuthFormMode('register');
+      });
+      document.getElementById('authUserForm').addEventListener('submit', handleAuthSubmit);
+
+      document.getElementById('logoutUserBtn').addEventListener('click', () => {
+        state.currentUser = null;
+        saveSessionLocal();
+        closeAuthModal();
+        updateAuthUI();
+        showToast('Đã đăng xuất tài khoản.');
+      });
+
+      const usersListEl = document.getElementById('usersListContainer');
+      usersListEl.addEventListener('click', (e) => {
+        if (!isCurrentUserAdmin()) return;
+        const btn = e.target.closest('button[data-delete-user]');
+        if (!btn) return;
+        const uid = btn.getAttribute('data-delete-user');
+        state.users = state.users.filter((u) => u.id !== uid);
+        if (state.currentUser && state.currentUser.id === uid) {
+          state.currentUser = null;
+          saveSessionLocal();
+        }
+        saveUsersLocal();
+        updateAuthUI();
+        showToast('Đã xóa tài khoản khỏi danh sách.');
+      });
+
+      usersListEl.addEventListener('change', (e) => {
+        if (!isCurrentUserAdmin()) return;
+        const sel = e.target.closest('select[data-role-user]');
+        if (!sel) return;
+        const uid = sel.getAttribute('data-role-user');
+        const newRole = sel.value;
+        const target = state.users.find((u) => u.id === uid);
+        if (!target) return;
+        target.role = newRole;
+        if (state.currentUser && state.currentUser.id === uid) {
+          state.currentUser.role = newRole;
+          saveSessionLocal();
+        }
+        saveUsersLocal();
+        updateAuthUI();
+        showToast(`Đã cấp quyền "${newRole}" cho ${target.name || target.email}.`, 'success');
+      });
+
+      // Cloud Docs Sync API wiring
+      document.getElementById('openSyncApiModalBtn').addEventListener('click', openSyncApiModal);
+      document.getElementById('closeSyncApiModalBtn').addEventListener('click', closeSyncApiModal);
+      document.getElementById('syncApiModal').addEventListener('click', (e) => {
+        if (e.target.id === 'syncApiModal') closeSyncApiModal();
+      });
+      document.getElementById('syncProviderSelect').addEventListener('change', updateSyncProviderFields);
+      document.getElementById('syncDocsNowBtn').addEventListener('click', () => pullDocsFromSyncApi(true));
+      document.getElementById('pushDocsToApiBtn').addEventListener('click', () => {
+        state.syncApiConfig = {
+          provider: document.getElementById('syncProviderSelect').value,
+          endpointUrl: document.getElementById('syncEndpointInput').value.trim(),
+          apiKey: document.getElementById('syncApiKeyInput').value.trim(),
+        };
+        saveSyncApiConfigLocal();
+        pushDocsToSyncApi(false);
+      });
+      document.getElementById('syncApiForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const provider = document.getElementById('syncProviderSelect').value;
+        const endpointUrl = document.getElementById('syncEndpointInput').value.trim();
+        const apiKey = document.getElementById('syncApiKeyInput').value.trim();
+        if (provider !== 'none' && !endpointUrl) {
+          showInlineMsg('syncApiMessage', 'Vui lòng nhập API Endpoint URL.', 'error');
+          return;
+        }
+        state.syncApiConfig = { provider, endpointUrl, apiKey };
+        saveSyncApiConfigLocal();
+        updateSyncStatusUI();
+        if (provider === 'none') {
+          state.isCloudSynced = false;
+          showInlineMsg('syncApiMessage', 'Đã tắt đồng bộ Cloud API.', 'info');
+        } else {
+          await pullDocsFromSyncApi(false);
+        }
+      });
+
+      // Escape key closes active modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('confirmModal').classList.add('hidden');
+          closeViewModal();
+          closeAddModal();
+          closeGithubModal();
+          closeAuthModal();
+          closeSyncApiModal();
+        }
+      });
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.__twFailed || typeof window.tailwind === 'undefined') {
+        const fb = document.getElementById('fallbackCss');
+        if (fb) fb.media = 'all';
+      }
+      initTheme();
+      initData();
+      updateSyncStatusUI();
+      updateAuthUI();
+      setupEvents();
+      renderAll();
+
+      // Open specific doc if URL hash contains #doc=<id>
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#doc=')) {
+        const docId = decodeURIComponent(hash.slice(5));
+        if (state.docs.some((d) => d.id === docId)) {
+          openViewModal(docId);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
